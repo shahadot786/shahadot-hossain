@@ -1,0 +1,3090 @@
+/* Shahadot Hossain - base: fonts, tokens, reset, shared band/button/type classes.
+   Ported 1:1 from the Halftone reference. Tokens are the reference's own custom properties. */
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../fonts/geist-mono-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+--panel: #fbfcfa;
+  --_typography---font-sans: "Instrument Sans", sans-serif;
+  --ink: #10140f;
+  --_typography---size-body: 16px;
+  --_typography---line-height-body: 1.4;
+  --_typography---weight-sans: 500;
+  --_typography---tracking-body: -.01em;
+  --_typography---size-section: 74.24px;
+  --_typography---line-height-section: .95;
+  --_typography---tracking-heading: -.05em;
+  --_typography---size-title: 29.52px;
+  --_typography---line-height-title: 1.02;
+  --_typography---size-heading: 20px;
+  --_typography---line-height-heading: 1.1;
+  --_typography---size-lead: 18px;
+  --_typography---line-height-copy: 1.35;
+  --_typography---size-meta: 14px;
+  --_theme---text: var(--ink);
+  --_spacing---space-l: 24px;
+  --_spacing---space-s: 12px;
+  --_theme---soft: var(--soft);
+  --_sizes---size-disc-s: 20px;
+  --_sizes---radius-round: 50%;
+  --_theme---accent: var(--accent);
+  --_sizes---size-disc-l: 56px;
+  --_sizes---size-disc-m: 36px;
+  --_spacing---space-section: 101.67px;
+  --_theme---background: var(--panel);
+  --_spacing---space-nav-clear: 100px;
+  --_spacing---space-approach-top: calc(var(--_spacing---space-section) + var(--_sizes---size-seam));
+  --_spacing---space-page-top: calc(var(--_spacing---space-gutter) * 2 + 48px);
+  --_sizes---size-jobs-hero: 78svh;
+  --_spacing---space-jobs-hero: 56px;
+  --_spacing---space-journal-top: calc(var(--_spacing---space-page-top) + var(--_spacing---space-gutter) * 1.7);
+  --_spacing---space-shell-side: calc(var(--_spacing---space-gutter) + max(0px, calc((100% - var(--_sizes---size-container)) / 2)));
+  --_spacing---space-journal-bottom-space-l-calc: calc(var(--_spacing---space-journal-bottom) - var(--_spacing---space-l));
+  --_spacing---space-journal-panes-bleed: calc(50% - 50vw);
+  --_spacing---space-gutter: 43px;
+  --_sizes---size-runway: 300svh;
+  --_spacing---space-util-pass: 100svh;
+  --_sizes---size-process-runway: 440vh;
+  --_sizes---size-page-hero: min(100svh, 960px);
+  --_sizes---size-util-sample: 168px;
+  --_spacing---space-util-card: 20px;
+  --_sizes---radius-well: calc(var(--_spacing---space-gutter) - var(--_spacing---space-gutter-third));
+  --_sizes---size-util-form: 560px;
+  --_spacing---space-form-gap: 20px;
+  --_spacing---radius-panel: var(--_spacing---space-gutter);
+  --_theme---panel: var(--paper);
+  --_spacing---space-button-gap: 14px;
+  --_sizes---size-lead-min: 22rem;
+  --_spacing---space-m: 16px;
+  --_sizes---size-button: 52px;
+  --_spacing---space-button-end: 60px;
+  --_spacing---space-button-start: 20px;
+  --_sizes---size-border: 2px;
+  --accent: #00875a;
+  --_sizes---radius-pill: 999px;
+  --on-accent: #fff;
+  --_sizes---size-hair: 1px;
+  --line: color-mix(in srgb, var(--ink) 12%, transparent);
+  --clear: transparent;
+  --_sizes---size-button-compact: 44px;
+  --_spacing---space-button-end-compact: 52px;
+  --_spacing---space-button-start-compact: 18px;
+  --graphite: #5d6760;
+  --_spacing---space-xs: 8px;
+  --_sizes---size-disc: 44px;
+  --_sizes---size-disc-compact: 36px;
+  --_sizes---size-fill: 640px;
+  --_spacing---space-disc-inset: 2px;
+  --_spacing---space-disc-inset-soft: 3px;
+  --_typography---size-button-label: 17px;
+  --_typography---line-height-label: 1.2;
+  --_typography---size-button-label-compact: 16px;
+  --_sizes---size-eyebrow-dot: 6px;
+  --_sizes---size-chip-h: 36px;
+  --_spacing---space-chip: 16px;
+  --_theme---chip: var(--chip);
+  --_typography---size-chip: 15px;
+  --_theme---line: var(--line);
+  --_spacing---space-xs-calc: calc(-1 * var(--_spacing---space-xs));
+  --_spacing---space-choice: clamp(10px, 1.32vw, 19px);
+  --_spacing---space-choice-gap: 8px;
+  --_sizes---size-field: 52px;
+  --_spacing---space-field-x: 19px;
+  --_theme---soft-display: var(--soft-display);
+  --_sizes---size-area: 128px;
+  --error: #c7231f;
+  --error-soft: color-mix(in srgb, var(--error) 12%, var(--panel));
+  --_sizes---size-radio: 18px;
+  --_sizes---size-counter: 12px;
+  --_typography---tracking-none: 0em;
+  --_spacing---space-2xs: 4px;
+  --glass: color-mix(in srgb, var(--dark) 62%, transparent);
+  --_sizes---size-util-tap: 40px;
+  --_typography---size-eyebrow: 12px;
+  --_sizes---size-plus: 12px;
+  --_sizes---size-plus-line: 1.5px;
+  --_sizes---size-plus-line-neg-half: calc(var(--_sizes---size-plus-line) / -2);
+  --_sizes---size-plus-neg-half: calc(var(--_sizes---size-plus) / -2);
+  --_sizes---opacity-grain: 9%;
+  --_sizes---opacity-grain-heavy: 22%;
+  --_spacing---space-head: 72px;
+  --_spacing---space-split: 96px;
+  --_spacing---space-head-gap: 42px;
+  --_sizes---size-dot-mark: 9px;
+  --status: #2fd07a;
+  --_typography---size-dotcover-glyph: 14.4vw;
+  --_typography---line-height-one: 1;
+  --_typography---size-dotcover-large: 28vw;
+  --_typography---size-dotcover-wide: 12vw;
+  --_spacing---space-lost-gap: 24px;
+  --_sizes---size-container: 1720px;
+  --_sizes---size-loupe-folded: min(23vw, 330px);
+  --_sizes---size-loupe-front: min(25vw, 420px, calc(90svh * .576));
+  --_sizes---size-loupe-standing: min(29vw, 420px);
+  --_typography---size-outro-small: clamp(28px, calc(16px + 2.6vw), 64px);
+  --_sizes---radius-tile: 8px;
+  --_spacing---space-pill-pad: 10px;
+  --_sizes---size-pill-text: 13px;
+  --_spacing---space-pill-spaced: 1em;
+  --_typography---size-price: clamp(52px, 5.6vw, 74.24px);
+  --_typography---size-narrative: 38.24px;
+  --_typography---line-height-narrative: 1;
+  --_sizes---size-tick: 20px;
+  --_sizes---size-tile-min: 283px;
+  --_spacing---space-process-list: 64px;
+  --_sizes---size-bar-gap: calc(100lvh - 100svh);
+  --_spacing---space-process-head: calc(var(--_spacing---space-nav-clear) + 26px);
+  --_sizes---size-prose: 672px;
+  --_spacing---space-prose-top: calc(var(--_spacing---space-gutter) * 2);
+  --_typography---size-prose-text: 18px;
+  --_typography---line-height-prose: 1.6;
+  --_spacing---space-prose-head: 2.4em;
+  --_spacing---space-prose-head-after: .6em;
+  --_typography---size-prose-title: var(--_typography---size-title);
+  --_spacing---space-rich-h3: 1em;
+  --_typography---size-rich-h3: 1.17em;
+  --_spacing---space-prose-gap: 1.25em;
+  --_typography---size-prose-quote: var(--_typography---size-heading);
+  --_typography---line-height-prose-quote: 1.35;
+  --_spacing---space-prose-item: .5em;
+  --_spacing---space-prose-list: 1.4em;
+  --accent-deep: #006b47;
+  --_sizes---size-sticky: calc(var(--_spacing---space-page-top) + var(--_spacing---space-gutter-half));
+  --_sizes---size-seam: 160px;
+  --_spacing---space-about-hint: 72px;
+  --_spacing---space-hero-bottom: 60px;
+  --_spacing---space-work-top: calc(var(--_spacing---space-nav-top) + var(--_sizes---size-pill) + 57px);
+  --_sizes---size-util-chip: 96px;
+  --dark: #0f1512;
+  --dot: color-mix(in srgb, var(--ink) 14%, transparent);
+  --graphite-panel: #3d4640;
+  --graphite-soft: #e3e8e4;
+  --on-dark-soft: #a3aaa1;
+  --paper: #f2f4f1;
+  --soft: #626860;
+  --soft-display: #6a7068;
+  --void-panel: #1a211d;
+  --_sizes---size-lead-text: 34rem;
+  --_sizes---size-card-text: 28ch;
+  --_sizes---size-lead-w: 420px;
+  --_sizes---size-faq-note: 36ch;
+  --_sizes---size-faq-answer: 40rem;
+  --_sizes---size-footer-blurb: 305px;
+  --_sizes---size-journal-note: 40ch;
+  --_sizes---size-lost-text: 360px;
+  --_sizes---size-aside: 400px;
+  --_spacing---space-gutter-half: calc(var(--_spacing---space-gutter) / 2);
+  --_sizes---size-util-measure: 62ch;
+  --_spacing---space-title-gap: 53px;
+  --_typography---size-contact-title: 64px;
+  --_typography---size-section-fit: min(var(--_typography---size-section), 5.16vw);
+  --_sizes---size-footer-title: 16ch;
+  --_sizes---size-jobs-card-title-max: 8em;
+  --_typography---size-jobs-title: 56px;
+  --_typography---size-lost-title: 64px;
+  --_sizes---size-article-title: 18ch;
+  --_sizes---size-cta-title: 15ch;
+  --_spacing---space-faq-row: 20px;
+  --_spacing---space-gutter-third: calc(var(--_spacing---space-gutter) / 3);
+  --_sizes---size-case-intro: 40ch;
+  --_sizes---size-road-intro: 34ch;
+  --_sizes---size-switch-text: 38rem;
+  --_typography---size-mega: 109.12px;
+  --_typography---line-height-mega: .92;
+  --_spacing---space-about-title: .2em;
+  --_sizes---size-mega-times-ratio-about-sub: calc(var(--_typography---size-mega) * var(--_sizes---ratio-about-sub));
+  --_sizes---size-jobs-title-max: 6.4em;
+  --_spacing---space-journal-rule: calc(var(--_spacing---space-gutter) * 2);
+  --_typography---size-journal-title: var(--_typography---size-mega);
+  --_sizes---size-service-title: 6em;
+  --_sizes---size-util-title-max: 9em;
+  --_spacing---space-util-title-bleed: -8px;
+  --_typography---size-util-title-long: 44px;
+  --_spacing---space-work-title: 56px;
+  --_typography---size-work-title: clamp(3rem, 1rem + 7vw, 9rem);
+  --_spacing---space-work-heading: calc(var(--_spacing---space-work-top) + 40px);
+  --_sizes---size-tap: 40px;
+  --_sizes---size-bar: 2px;
+  --_sizes---size-statement: 34ch;
+  --_typography---line-height-statement: 1.12;
+  --_typography---line-height-overview: 1.08;
+  --_sizes---size-about-lead: 26ch;
+  --_sizes---size-service-sub: 26ch;
+  --_sizes---size-outro-line: 34ch;
+  --_sizes---size-util-bar: 14px;
+  --_sizes---size-util-dots: 220px;
+  --_spacing---space-util-stack: 56px;
+  --_spacing---space-about-gap: var(--_spacing---space-gutter);
+  --_sizes---size-about-copy: 576px;
+  --_sizes---size-about-hint: 4rem;
+  --_sizes---size-card-art: 48px;
+  --_spacing---space-approach-gap: calc(var(--_spacing---space-gutter) * 2.6);
+  --_spacing---space-disc-gap: 8px;
+  --_sizes---opacity-caption: 80%;
+  --_typography---size-button-caption: 12px;
+  --_typography---line-height-caption: 1.3;
+  --_spacing---space-case-gap: 150px;
+  --_spacing---space-case-card: 24px;
+  --_sizes---size-quote-bar: 24px;
+  --_sizes---size-quote-line: 2px;
+  --_typography---size-fact: 14px;
+  --_sizes---size-case-frame-w: 84%;
+  --_sizes---size-case-frame-radius: var(--_spacing---radius-panel);
+  --_sizes---size-case-glow: 120svh;
+  --_sizes---size-card-min: 220px;
+  --_sizes---radius-chip: calc(var(--_sizes---radius-well) - var(--_sizes---size-swatch-pad));
+  --_sizes---size-swatch-pad: 14px;
+  --_sizes---size-case-phone: 21vw;
+  --_sizes---size-case-bezel: 8px;
+  --_sizes---radius-case-phone: 36px;
+  --black: #000;
+  --_sizes---size-case-phone-flow: 260px;
+  --_sizes---radius-case-phone-size-case-bezel-calc: calc(var(--_sizes---radius-case-phone) - var(--_sizes---size-case-bezel));
+  --_sizes---size-case-frame-size-case-hold-calc: calc(var(--_sizes---size-case-frame) + var(--_sizes---size-case-hold));
+  --_sizes---size-case-frame-max: max(0px, calc((100svh - var(--_sizes---size-case-frame)) / 2));
+  --_typography---size-stat-unit: 24px;
+  --_typography---size-stat: 128px;
+  --_typography---size-case-title: 84px;
+  --_sizes---size-avatar: 58px;
+  --_spacing---space-contact-gap: calc(var(--_spacing---space-gutter) * 1.4);
+  --_sizes---size-chevron: 16px;
+  --_sizes---size-chevron-neg-half: calc(var(--_sizes---size-chevron) / -2);
+  --_spacing---space-field-gap: 8px;
+  --_typography---font-mono: "Geist Mono", sans-serif;
+  --_sizes---size-util-num-space-s-calc: calc(var(--_sizes---size-util-num) + var(--_spacing---space-s));
+  --_sizes---size-util-num: 28px;
+  --_spacing---space-fact: 16px;
+  --_spacing---space-faq-group: var(--_spacing---space-l);
+  --_sizes---size-chip-faq: 32px;
+  --_spacing---space-copy-gap: 42px;
+  --_spacing---space-footer-grid: calc(var(--_spacing---space-gutter) * 1.4);
+  --_sizes---size-pill: 48px;
+  --_spacing---space-pill-end: 16px;
+  --_typography---size-nav-name: 16px;
+  --_typography---tracking-nav: -.03em;
+  --panel-hover: color-mix(in srgb, var(--ink) 8%, var(--paper));
+  --_sizes---size-mark: 18px;
+  --_spacing---space-wordmark-bottom: 30px;
+  --_sizes---size-tile: 28px;
+  --_spacing---space-wordmark-bleed: calc(var(--_typography---size-wordmark) * -.0764);
+  --_typography---size-wordmark: calc((min(100vw, var(--_sizes---size-container)) - 2 * var(--_spacing---space-gutter)) * .2031);
+  --_typography---line-height-wordmark: .74;
+  --_sizes---size-seam-calc: calc(100svh + var(--_sizes---size-seam));
+  --_sizes---size-copy: 540px;
+  --_spacing---space-rule-top: 43px;
+  --_sizes---size-art-wide-bleed: min(0px, calc((var(--_sizes---size-container) - 100vw) / 2));
+  --_spacing---space-art-bottom: calc(var(--_spacing---space-foot-bottom) + var(--_sizes---size-hair) + var(--_spacing---space-wordmark-bottom) + var(--_typography---size-wordmark) * .2218);
+  --_sizes---size-art: 48vw;
+  --_spacing---space-art-pull: 0px;
+  --_spacing---space-art-bleed: 0px;
+  --_spacing---space-status-gap: 12px;
+  --_spacing---space-row: 6px;
+  --_typography---size-display: 43.2px;
+  --_typography---line-height-display: 1.02;
+  --_spacing---space-wordmark-top: 41px;
+  --_spacing---space-foot-bottom: 30px;
+  --_sizes---size-hobby-min: 459px;
+  --_sizes---size-hobby-lead-min: 640px;
+  --_sizes---size-hobby-art: 140px;
+  --_sizes---size-hobby-art-lead: 280px;
+  --_sizes---size-hobby-text: 32ch;
+  --_spacing---space-jobs-card: 43px;
+  --_sizes---size-jobs-icon: 58px;
+  --_sizes---size-jobs-glyph: 24px;
+  --_sizes---size-empty: 480px;
+  --_spacing---space-features-head: calc(var(--_spacing---space-gutter) * 1.4);
+  --_sizes---size-arrow: 16px;
+  --_spacing---space-lost-bar: 20px;
+  --_typography---size-lost: min(27.8vw, 400px);
+  --_spacing---space-gutter-neg: calc(var(--_spacing---space-gutter) * -1);
+  --_spacing---space-tool-gap: 8px;
+  --scrim: color-mix(in srgb, var(--black) 30%, transparent);
+  --_sizes---size-menu-close: 40px;
+  --veil-close: color-mix(in srgb, var(--on-accent) 10%, transparent);
+  --veil-close-hover: color-mix(in srgb, var(--on-accent) 20%, transparent);
+  --_sizes---size-menu-dot: 8px;
+  --veil-line: color-mix(in srgb, var(--on-accent) 12%, transparent);
+  --_typography---size-menu-foot: 14px;
+  --veil-soft: color-mix(in srgb, var(--on-accent) 9%, transparent);
+  --_typography---size-menu-label: 12px;
+  --_spacing---space-link: 14px;
+  --_typography---size-menu-link: clamp(24px, calc(21.6px + .55vw), 30px);
+  --glass-panel: color-mix(in srgb, var(--dark) 88%, transparent);
+  --_sizes---size-menu-x: 16px;
+  --_spacing---space-actions-pad: 5px;
+  --_spacing---space-pill-gap: 6px;
+  --_spacing---space-nav-top: 43px;
+  --_sizes---size-bars: 18px;
+  --glass-hover: color-mix(in srgb, var(--dark) 78%, transparent);
+  --_sizes---size-contact-h: 38px;
+  --_spacing---space-menu-start: 14px;
+  --_typography---size-nav-menu: 15px;
+  --_sizes---size-contact-icon: 18px;
+  --veil: color-mix(in srgb, var(--on-accent) 12%, transparent);
+  --_sizes---size-menu: min(480px, calc(100vw - 2 * var(--_spacing---space-gutter)));
+  --_spacing---space-menu-end: 14px;
+  --_sizes---size-reveal: 96px;
+  --_sizes---size-odo: 1.2em;
+  --_typography---size-outro-word: 21vw;
+  --_sizes---size-loupe: min(30vw, 440px);
+  --_sizes---size-loupe-h: 46svh;
+  --_spacing---space-outro-bottom: 64px;
+  --_spacing---space-note-top: calc(var(--_spacing---space-gutter) * 1.35);
+  --_sizes---size-util-pass: 480px;
+  --_sizes---size-util-pass-glyph: 28px;
+  --_sizes---size-util-pass-mark: 56px;
+  --_spacing---space-gutter-half-space-gutter-third-calc: calc(var(--_spacing---space-gutter-third) + var(--_spacing---space-gutter-half));
+  --_spacing---space-plan-rows: calc(var(--_spacing---space-gutter));
+  --line-dark: color-mix(in srgb, var(--on-accent) 18%, transparent);
+  --_spacing---space-list: 14px;
+  --_sizes---size-polaroid: clamp(272px, min(32vw, 55svh), 480px);
+  --_sizes---size-polaroid-times-ratio-polaroid-side: calc(var(--_sizes---size-polaroid) * var(--_sizes---ratio-polaroid-side));
+  --_sizes---size-polaroid-times-ratio-polaroid-foot: calc(var(--_sizes---size-polaroid) * var(--_sizes---ratio-polaroid-foot));
+  --polaroid: #f3f2ea;
+  --_sizes---size-polaroid-times-ratio-polaroid-caption: calc(var(--_sizes---size-polaroid) * var(--_sizes---ratio-polaroid-caption));
+  --polaroid-ink: #5b5f56;
+  --polaroid-shot: #12150f;
+  --_sizes---size-meta-dot: 4px;
+  --_spacing---space-gutter-pct-150: calc(var(--_spacing---space-gutter) * 1.5);
+  --_spacing---space-journal-top-space-section-calc: calc(var(--_spacing---space-journal-top) - var(--_spacing---space-section));
+  --_spacing---space-article-head: var(--_spacing---space-m);
+  --process-bright: var(--status);
+  --_spacing---space-process-art-edge: 5.5vw;
+  --_sizes---size-process-art: min(46vw, 660px);
+  --_sizes---position-process-art-top: calc(var(--_sizes---position-process-arc) + var(--_spacing---space-process-dots));
+  --_sizes---size-process-dot: 10px;
+  --_sizes---pos-process-cx-size-process-ring-calc: calc(var(--_sizes---position-process-cx) - var(--_sizes---size-process-ring));
+  --_sizes---size-process-ring-double: calc(var(--_sizes---size-process-ring) * 2);
+  --_sizes---size-process-ring-neg: calc(var(--_sizes---size-process-ring) * -1);
+  --_sizes---size-process-bar: 1px;
+  --_sizes---position-process-ring-left: calc(50% - var(--_sizes---size-process-ring));
+  --_sizes---position-process-ring-top: calc(var(--_sizes---position-process-arc) - var(--_sizes---size-process-ring-double));
+  --_spacing---space-process-step: 16px;
+  --_sizes---position-process-copy: 23%;
+  --_sizes---size-process-copy: min(528px, 34vw);
+  --_sizes---size-process-pill-gap: 8px;
+  --_sizes---position-process-cx: calc(var(--_sizes---size-process-ring) * -.42);
+  --_sizes---position-process-wheel-top: calc(var(--_sizes---position-process-arc) - var(--_sizes---size-process-ring));
+  --_spacing---space-road-head: calc(var(--_spacing---space-gutter) * 1.6);
+  --_spacing---space-road: 25px;
+  --_sizes---size-service-bar: 52px;
+  --_sizes---size-feature-min: 272px;
+  --_sizes---size-feature-icon: 52px;
+  --_sizes---size-feature-glyph: 24px;
+  --_sizes---size-service-glyph: 42%;
+  --_spacing---space-hero-gap: 32px;
+  --_sizes---size-more-arrow: 56px;
+  --_spacing---space-more-pad: calc(var(--_spacing---space-gutter) * .8);
+  --_spacing---space-more-head: calc(var(--_spacing---space-gutter) * 1.4);
+  --_sizes---size-more-glyph: 56px;
+  --_sizes---size-step-min: 256px;
+  --_spacing---space-step-side: min(var(--_spacing---space-gutter), 2.99vw);
+  --step-card: var(--void-panel);
+  --_sizes---size-step-dot: 10px;
+  --_spacing---space-steps-head: calc(var(--_spacing---space-gutter) * 1.4);
+  --_sizes---size-step-rail: 1px;
+  --_sizes---z-skip: 30;
+  --_spacing---space-switch-card: calc(var(--_spacing---space-gutter) * 1.5);
+  --_spacing---space-switch-pad: calc(var(--_spacing---space-gutter) * 1.7);
+  --_sizes---size-switch-times-ratio-switch-knob: calc(var(--_sizes---size-switch) * var(--_sizes---ratio-switch-knob));
+  --switch-on: var(--status);
+  --_spacing---space-switch-gap: clamp(20px, 4vw, 56px);
+  --_sizes---opacity-side-off: 12%;
+  --_typography---size-switch-side: clamp(64px, calc(32px + 7vw), 144px);
+  --_sizes---size-switch: clamp(120px, calc(80px + 6vw), 176px);
+  --_sizes---size-switch-times-ratio-switch-pad: calc(var(--_sizes---size-switch) * var(--_sizes---ratio-switch-pad));
+  --_sizes---size-tool-h: 36px;
+  --_spacing---space-tool-pad: 14px;
+  --_spacing---space-page-top-neg: calc(var(--_spacing---space-page-top) * -1);
+  --work-base: color-mix(in srgb, var(--paper) 94%, var(--ink));
+  --_sizes---size-work-runway: 600svh;
+  --_sizes---size-work-cell: 4px;
+  --_sizes---size-work-corner: calc(var(--_sizes---size-work-card-h) * .045);
+  --work-shadow: color-mix(in srgb, var(--ink) 12%, transparent);
+  --_sizes---size-work-card-h: calc(var(--_sizes---size-work-unit) * 3.5);
+  --_sizes---size-work-gap-frame: 2.5%;
+  --_sizes---size-work-gap-dash: 2px;
+  --_sizes---size-work-corner-pct-60: calc(var(--_sizes---size-work-corner) * .6);
+  --_sizes---size-work-gap-plus: calc(var(--_sizes---size-work-card-h) * .14);
+  --_typography---size-work-gap-text: calc(var(--_sizes---size-work-card-h) * .085);
+  --_sizes---size-work-unit: calc(var(--_sizes---size-work-focal) / 19);
+  --_spacing---space-work-grid: 56px;
+  --_spacing---space-polaroid-end: clamp(32px, 7vw, 144px);
+  --_sizes---size-polaroid-persp: 900px;
+  --_sizes---size-service-tile: min(100%, 480px, 52svh);
+  --_sizes---size-perspective: 1100px;
+  --_sizes---size-service-tile-small: 148px;
+  --_sizes---size-stats-label: 36ch;
+  --_sizes---size-structure-art: 100%;
+  --_sizes---size-about-map: 66%;
+  --_sizes---opacity-map: 90%;
+  --_sizes---position-pin-left: 47.5%;
+  --_sizes---position-pin-top: 29.5%;
+  --_sizes---size-pin: 10px;
+  --_sizes---size-pin-neg-half: calc(var(--_sizes---size-pin) / -2);
+  --_sizes---size-work-focal: calc(100svh * 1.7437);
+  --_spacing---space-work-drop: calc(var(--_sizes---size-work-unit) * 1.1952);
+  --_sizes---size-work-card-w: calc(var(--_sizes---size-work-unit) * 5.6);
+  --_spacing---space-work-bottom: 52px;
+  --process-glow: color-mix(in srgb, var(--accent) 30%, transparent);
+  --_theme---dot: var(--dot);
+  --_sizes---position-process-arc: calc(var(--_spacing---space-nav-clear) + 48px);
+  --_sizes---size-process-ring: clamp(240px, 26vw, 432px);
+  --chip: color-mix(in srgb, var(--ink) 6%, transparent);
+  --_sizes---position-process-top: 50%;
+  --chip-accent: color-mix(in srgb, var(--on-accent) 16%, transparent);
+  --chip-dark: color-mix(in srgb, var(--on-accent) 8%, transparent);
+  --_sizes---ratio-about-sub: .55;
+  --dot-dark: color-mix(in srgb, var(--on-accent) 14%, transparent);
+  --_sizes---ratio-polaroid-caption: .045;
+  --_sizes---ratio-polaroid-foot: .137;
+  --_sizes---ratio-polaroid-side: .034;
+  --_sizes---ratio-switch-knob: .36;
+  --_sizes---ratio-switch-pad: .05;
+  --line-accent: color-mix(in srgb, var(--on-accent) 28%, transparent);
+  --on-accent-soft: color-mix(in srgb, var(--on-accent) 72%, transparent);
+  --process-num: color-mix(in srgb, var(--on-accent) 30%, transparent);
+  --_spacing---space-journal-bottom: calc(var(--_spacing---space-gutter) * 1.7);
+  --_sizes---size-case-frame: min(62.5vw, 92svh);
+  --_sizes---size-case-hold: 70svh;
+  --_sizes---size-case-icon: 14px;
+  --_sizes---size-case-toggle: 40px;
+  --_spacing---space-process-dots: 56px;
+  --_sizes---size-loupe-stack: calc(var(--_typography---size-outro-word) * 1.4);
+  --_sizes---size-spin: 20px;
+  --_sizes---size-work-arrow: 44px;
+  --_sizes---size-work-pill: 4.5rem;
+  --_sizes---size-work-pill-neg-half: calc(var(--_sizes---size-work-pill) / -2);
+  --_sizes---lh-copy-size-case-toggle-calc: calc(var(--_spacing---space-m) + (var(--_sizes---size-case-toggle) - var(--_sizes---size-counter) * var(--_typography---line-height-copy)) / 2 - var(--_spacing---space-2xs));
+  --_sizes---size-case-toggle-space-m-calc: calc(var(--_spacing---space-m) * 2 + var(--_sizes---size-case-toggle));
+  --_sizes---size-process-blur: 0px;
+  --_sizes---size-process-row: calc(var(--_sizes---position-process-top) * 2);
+}
+
+
+html {
+-webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  font-family: sans-serif;
+}
+
+body {
+margin: 0;
+}
+
+article, aside, details, figcaption, figure, footer, header, hgroup, main, menu, nav, section, summary {
+display: block;
+}
+
+audio, canvas, progress, video {
+vertical-align: baseline;
+  display: inline-block;
+}
+
+audio:not([controls]) {
+height: 0;
+  display: none;
+}
+
+[hidden], template {
+display: none;
+}
+
+a {
+background-color: #0000;
+}
+
+a:active, a:hover {
+outline: 0;
+}
+
+abbr[title] {
+border-bottom: 1px dotted;
+}
+
+b, strong {
+font-weight: bold;
+}
+
+dfn {
+font-style: italic;
+}
+
+h1 {
+margin: .67em 0;
+  font-size: 2em;
+}
+
+mark {
+color: #000;
+  background: #ff0;
+}
+
+small {
+font-size: 80%;
+}
+
+sub, sup {
+vertical-align: baseline;
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+}
+
+sup {
+top: -.5em;
+}
+
+sub {
+bottom: -.25em;
+}
+
+img {
+border: 0;
+}
+
+svg:not(:root) {
+overflow: hidden;
+}
+
+hr {
+box-sizing: content-box;
+  height: 0;
+}
+
+pre {
+overflow: auto;
+}
+
+code, kbd, pre, samp {
+font-family: monospace;
+  font-size: 1em;
+}
+
+button, input, optgroup, select, textarea {
+color: inherit;
+  font: inherit;
+  margin: 0;
+}
+
+button {
+overflow: visible;
+}
+
+button, select {
+text-transform: none;
+}
+
+button, html input[type="button"], input[type="reset"] {
+-webkit-appearance: button;
+  cursor: pointer;
+}
+
+button[disabled], html input[disabled] {
+cursor: default;
+}
+
+button::-moz-focus-inner, input::-moz-focus-inner {
+border: 0;
+  padding: 0;
+}
+
+input {
+line-height: normal;
+}
+
+input[type="checkbox"], input[type="radio"] {
+box-sizing: border-box;
+  padding: 0;
+}
+
+input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button {
+height: auto;
+}
+
+input[type="search"] {
+-webkit-appearance: none;
+}
+
+input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webkit-search-decoration {
+-webkit-appearance: none;
+}
+
+legend {
+border: 0;
+  padding: 0;
+}
+
+textarea {
+overflow: auto;
+}
+
+optgroup {
+font-weight: bold;
+}
+
+table {
+border-collapse: collapse;
+  border-spacing: 0;
+}
+
+td, th {
+padding: 0;
+}
+
+* {
+box-sizing: border-box;
+}
+
+html {
+height: 100%;
+}
+
+body {
+color: #333;
+  background-color: #fff;
+  min-height: 100%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+img {
+vertical-align: middle;
+  max-width: 100%;
+  display: inline-block;
+}
+
+.w-inline-block {
+max-width: 100%;
+  display: inline-block;
+}
+
+.w-button {
+color: #fff;
+  line-height: inherit;
+  cursor: pointer;
+  background-color: #3898ec;
+  border: 0;
+  border-radius: 0;
+  padding: 9px 15px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+input.w-button {
+-webkit-appearance: button;
+}
+
+:where(button.w-popover-trigger) {
+color: inherit;
+  cursor: pointer;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  -webkit-text-decoration: inherit;
+  text-decoration: inherit;
+  background-color: #0000;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+:where(.w-popover) {
+position-anchor: auto;
+  position-area: top;
+}
+
+:where(.w-popover[data-w-popover-backdrop-animated], .w-modal[data-w-popover-backdrop-animated])::backdrop {
+animation: var(--w-backdrop-animation, none);
+}
+
+:where(.w-popover, .w-modal) {
+--w-backdrop-animation: initial;
+}
+
+.w-popover-mask {
+opacity: 0 !important;
+  clip-path: none !important;
+  pointer-events: auto !important;
+  border: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: fixed !important;
+  inset: 0 !important;
+  transform: none !important;
+}
+
+.w-popover-mask[popover] {
+translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+}
+
+.w-popover-mask::backdrop {
+display: none !important;
+}
+
+.w-popover-mask:not(:popover-open) {
+display: none !important;
+}
+
+.w-popover[popover]:not(:popover-open) {
+display: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+margin-bottom: 10px;
+  font-weight: bold;
+}
+
+h1 {
+margin-top: 20px;
+  font-size: 38px;
+  line-height: 44px;
+}
+
+h2 {
+margin-top: 20px;
+  font-size: 32px;
+  line-height: 36px;
+}
+
+h3 {
+margin-top: 20px;
+  font-size: 24px;
+  line-height: 30px;
+}
+
+h4 {
+margin-top: 10px;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+h5 {
+margin-top: 10px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+h6 {
+margin-top: 10px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+p {
+margin-top: 0;
+  margin-bottom: 10px;
+}
+
+blockquote {
+border-left: 5px solid #e2e2e2;
+  margin: 0 0 10px;
+  padding: 10px 20px;
+  font-size: 18px;
+  line-height: 22px;
+}
+
+figcaption {
+text-align: center;
+  margin-top: 5px;
+}
+
+ul, ol {
+margin-top: 0;
+  margin-bottom: 10px;
+  padding-left: 40px;
+}
+
+fieldset {
+border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+button, [type="button"], [type="reset"] {
+cursor: pointer;
+  -webkit-appearance: button;
+  border: 0;
+}
+
+.w-form {
+margin: 0 0 15px;
+}
+
+.w-form-done {
+text-align: center;
+  background-color: #ddd;
+  padding: 20px;
+  display: none;
+}
+
+.w-form-fail {
+background-color: #ffdede;
+  margin-top: 10px;
+  padding: 10px;
+  display: none;
+}
+
+label {
+margin-bottom: 5px;
+  font-weight: bold;
+  display: block;
+}
+
+.w-input, .w-select {
+color: #333;
+  vertical-align: middle;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  width: 100%;
+  height: 38px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 1.42857;
+  display: block;
+}
+
+.w-input::placeholder, .w-select::placeholder {
+color: #999;
+}
+
+.w-input:focus, .w-select:focus {
+border-color: #3898ec;
+  outline: 0;
+}
+
+.w-input[disabled], .w-select[disabled], .w-input[readonly], .w-select[readonly], fieldset[disabled] .w-input, fieldset[disabled] .w-select {
+cursor: not-allowed;
+}
+
+.w-input[disabled]:not(.w-input-disabled), .w-select[disabled]:not(.w-input-disabled), .w-input[readonly], .w-select[readonly], fieldset[disabled]:not(.w-input-disabled) .w-input, fieldset[disabled]:not(.w-input-disabled) .w-select {
+background-color: #eee;
+}
+
+textarea.w-input, textarea.w-select {
+height: auto;
+}
+
+.w-select {
+background-color: #f3f3f3;
+}
+
+.w-select[multiple] {
+height: auto;
+}
+
+.w-form-label {
+cursor: pointer;
+  margin-bottom: 0;
+  font-weight: normal;
+  display: inline-block;
+}
+
+.w-dropdown {
+text-align: left;
+  z-index: 900;
+  margin-left: auto;
+  margin-right: auto;
+  display: inline-block;
+  position: relative;
+}
+
+.w-dropdown-btn, .w-dropdown-toggle, .w-dropdown-link {
+vertical-align: top;
+  color: #222;
+  text-align: left;
+  white-space: nowrap;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 20px;
+  text-decoration: none;
+  position: relative;
+}
+
+.w-dropdown-toggle {
+-webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+  padding-right: 40px;
+  display: inline-block;
+}
+
+.w-dropdown-toggle:focus {
+outline: 0;
+}
+
+.w-dropdown-list {
+background: #ddd;
+  min-width: 100%;
+  display: none;
+  position: absolute;
+}
+
+.w-dropdown-list.w--open {
+display: block;
+}
+
+.w-dropdown-link {
+color: #222;
+  padding: 10px 20px;
+  display: block;
+}
+
+.w-dropdown-link.w--current {
+color: #0082f3;
+}
+
+.w-dropdown-link:focus {
+outline: 0;
+}
+
+[data-nav-menu-open] {
+text-align: center;
+  background: #c8c8c8;
+  min-width: 200px;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  overflow: visible;
+  display: block !important;
+}
+
+.w-checkbox {
+margin-bottom: 5px;
+  padding-left: 20px;
+  display: block;
+}
+
+.w-checkbox:before {
+content: " ";
+  grid-area: 1 / 1 / 2 / 2;
+  display: table;
+}
+
+.w-checkbox:after {
+content: " ";
+  clear: both;
+  grid-area: 1 / 1 / 2 / 2;
+  display: table;
+}
+
+.w-checkbox-input {
+float: left;
+  margin: 4px 0 0 -20px;
+  line-height: normal;
+}
+
+.w-checkbox-input--inputType-custom {
+border: 1px solid #ccc;
+  border-radius: 2px;
+  width: 12px;
+  height: 12px;
+}
+
+.w-checkbox-input--inputType-custom.w--redirected-checked {
+background-color: #3898ec;
+  background-image: url("https://d3e54v103j8qbb.cloudfront.net/static/custom-checkbox-checkmark.589d534424.svg");
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-color: #3898ec;
+}
+
+.w-checkbox-input--inputType-custom.w--redirected-focus {
+box-shadow: 0 0 3px 1px #3898ec;
+}
+
+body {
+background-color: var(--panel);
+  font-family: var(--_typography---font-sans);
+  color: var(--ink);
+  font-size: var(--_typography---size-body);
+  line-height: var(--_typography---line-height-body);
+  font-weight: var(--_typography---weight-sans);
+  letter-spacing: var(--_typography---tracking-body);
+  margin: 0;
+}
+
+h1 {
+font-size: var(--_typography---size-section);
+  line-height: var(--_typography---line-height-section);
+  letter-spacing: var(--_typography---tracking-heading);
+  margin: 0;
+  font-weight: 700;
+}
+
+h2 {
+font-size: var(--_typography---size-title);
+  line-height: var(--_typography---line-height-title);
+  letter-spacing: var(--_typography---tracking-heading);
+  margin: 0;
+  font-weight: 700;
+}
+
+h3 {
+font-size: var(--_typography---size-heading);
+  line-height: var(--_typography---line-height-heading);
+  letter-spacing: var(--_typography---tracking-heading);
+  margin: 0;
+  font-weight: 700;
+}
+
+h4 {
+font-size: var(--_typography---size-lead);
+  line-height: var(--_typography---line-height-copy);
+  letter-spacing: var(--_typography---tracking-heading);
+  margin: 0;
+  font-weight: 700;
+}
+
+h5 {
+font-size: var(--_typography---size-body);
+  line-height: var(--_typography---line-height-copy);
+  letter-spacing: var(--_typography---tracking-body);
+  margin: 0;
+  font-weight: 700;
+}
+
+h6 {
+font-size: var(--_typography---size-meta);
+  line-height: var(--_typography---line-height-copy);
+  letter-spacing: var(--_typography---tracking-body);
+  margin: 0;
+  font-weight: 700;
+}
+
+p {
+font-weight: var(--_typography---weight-sans);
+  margin: 0;
+}
+
+a {
+color: var(--_theme---text);
+  text-decoration: none;
+}
+
+ul, ol {
+padding-left: var(--_spacing---space-l);
+  margin: 0;
+}
+
+li {
+margin: 0;
+}
+
+img {
+max-width: 100%;
+  display: inline-block;
+}
+
+strong {
+font-weight: bold;
+}
+
+em {
+font-style: italic;
+}
+
+blockquote {
+font-size: inherit;
+  line-height: inherit;
+  border-left-style: none;
+  border-left-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+figure {
+margin: 0;
+}
+
+figcaption {
+margin: var(--_spacing---space-s) 0 0;
+  color: var(--_theme---soft);
+  font-size: var(--_typography---size-meta);
+  line-height: var(--_typography---line-height-copy);
+  text-align: left;
+}
+
+.band {
+padding-top: var(--_spacing---space-section);
+  padding-bottom: var(--_spacing---space-section);
+  background-color: var(--_theme---background);
+  color: var(--_theme---text);
+  position: relative;
+  overflow-x: clip;
+}
+
+.band.is-dots-flush {
+background-image: radial-gradient(circle at center, color-mix(in srgb, currentColor 14%, transparent) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  padding-bottom: 0;
+  overflow-y: clip;
+}
+
+.band.is-dots-flush.is-light:where(.w-variant-80332eb3-d010-e8d0-f137-62e65d42744a) {
+--_theme---text: var(--on-accent);
+  --_theme---soft: var(--on-dark-soft);
+  --_theme---accent: var(--accent);
+  --_theme---background: var(--dark);
+  --_theme---panel: var(--void-panel);
+  --_theme---chip: var(--chip-dark);
+  --_theme---line: var(--line-dark);
+  --_theme---soft-display: var(--on-dark-soft);
+  --_theme---dot: var(--dot-dark);
+}
+
+.band.is-dots-flush.is-paper {
+--_theme---text: var(--ink);
+  --_theme---soft: var(--soft);
+  --_theme---accent: var(--accent);
+  --_theme---background: var(--paper);
+  --_theme---panel: var(--panel);
+  --_theme---chip: var(--chip);
+  --_theme---line: var(--line);
+  --_theme---soft-display: var(--soft-display);
+  --_theme---dot: var(--dot);
+}
+
+.band.is-dots {
+background-image: radial-gradient(circle at center, color-mix(in srgb, currentColor 14%, transparent) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+.band.is-dots.is-accent {
+--_theme---text: var(--on-accent);
+  --_theme---soft: var(--on-accent-soft);
+  --_theme---accent: var(--on-accent);
+  --_theme---background: var(--accent);
+  --_theme---panel: var(--panel);
+  --_theme---chip: var(--chip-accent);
+  --_theme---line: var(--line-accent);
+  --_theme---soft-display: var(--on-accent-soft);
+  --_theme---dot: var(--dot-dark);
+}
+
+.band.is-dots.is-paper {
+--_theme---text: var(--ink);
+  --_theme---soft: var(--soft);
+  --_theme---accent: var(--accent);
+  --_theme---background: var(--paper);
+  --_theme---panel: var(--panel);
+  --_theme---chip: var(--chip);
+  --_theme---line: var(--line);
+  --_theme---soft-display: var(--soft-display);
+  --_theme---dot: var(--dot);
+}
+
+.band.is-dots.is-void {
+--_theme---text: var(--on-accent);
+  --_theme---soft: var(--on-dark-soft);
+  --_theme---accent: var(--accent);
+  --_theme---background: var(--dark);
+  --_theme---panel: var(--void-panel);
+  --_theme---chip: var(--chip-dark);
+  --_theme---line: var(--line-dark);
+  --_theme---soft-display: var(--on-dark-soft);
+  --_theme---dot: var(--dot-dark);
+}
+
+.band.is-dots.is-seamed {
+padding-top: var(--_spacing---space-approach-top);
+  --_theme---text: var(--ink);
+  --_theme---soft: var(--soft);
+  --_theme---accent: var(--accent);
+  --_theme---background: var(--paper);
+  --_theme---panel: var(--panel);
+  --_theme---chip: var(--chip);
+  --_theme---line: var(--line);
+  --_theme---soft-display: var(--soft-display);
+  --_theme---dot: var(--dot);
+}
+
+.band.is-light {
+--_theme---text: var(--ink);
+  --_theme---soft: var(--soft);
+  --_theme---accent: var(--accent);
+  --_theme---background: var(--panel);
+  --_theme---panel: var(--paper);
+  --_theme---chip: var(--chip);
+  --_theme---line: var(--line);
+  --_theme---soft-display: var(--soft-display);
+  --_theme---dot: var(--dot);
+}
+
+.band.is-void {
+--_theme---text: var(--on-accent);
+  --_theme---soft: var(--on-dark-soft);
+  --_theme---accent: var(--accent);
+  --_theme---background: var(--dark);
+  --_theme---panel: var(--void-panel);
+  --_theme---chip: var(--chip-dark);
+  --_theme---line: var(--line-dark);
+  --_theme---soft-display: var(--on-dark-soft);
+  --_theme---dot: var(--dot-dark);
+}
+
+.band.is-graphite {
+--_theme---text: var(--on-accent);
+  --_theme---soft: var(--graphite-soft);
+  --_theme---accent: var(--on-accent);
+  --_theme---background: var(--graphite);
+  --_theme---panel: var(--graphite-panel);
+  --_theme---chip: var(--chip-dark);
+  --_theme---line: var(--line-dark);
+  --_theme---soft-display: var(--graphite-soft);
+  --_theme---dot: var(--dot-dark);
+  background-image: radial-gradient(90% 120% at 68% 80%, #fff3, #0000 62%), radial-gradient(70% 90% at 10% 0, #0000003d, #0000 70%);
+  background-size: auto;
+}
+
+.btn {
+max-width: 100%;
+  min-height: var(--_sizes---size-button);
+  padding-right: var(--_spacing---space-button-end);
+  padding-left: var(--_spacing---space-button-start);
+  border-top-style: solid;
+  border-top-width: var(--_sizes---size-border);
+  border-top-color: var(--accent);
+  border-right-style: solid;
+  border-right-width: var(--_sizes---size-border);
+  border-right-color: var(--accent);
+  border-bottom-style: solid;
+  border-bottom-width: var(--_sizes---size-border);
+  border-bottom-color: var(--accent);
+  border-left-style: solid;
+  border-left-width: var(--_sizes---size-border);
+  border-left-color: var(--accent);
+  border-top-left-radius: var(--_sizes---radius-pill);
+  border-top-right-radius: var(--_sizes---radius-pill);
+  border-bottom-left-radius: var(--_sizes---radius-pill);
+  border-bottom-right-radius: var(--_sizes---radius-pill);
+  background-color: var(--accent);
+  color: var(--on-accent);
+  letter-spacing: var(--_typography---tracking-body);
+  font: inherit;
+  align-items: center;
+  min-width: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  text-decoration-line: none;
+  transition: color .2s cubic-bezier(.2, 1, .25, 1) 60ms, scale .14s cubic-bezier(.22, 1, .36, 1);
+  display: inline-flex;
+  position: relative;
+}
+
+.btn:where(.w-variant-b1581481-3bbd-9fc9-a237-00391584c959) {
+border-width: var(--_sizes---size-hair);
+  border-color: var(--line);
+  background-color: var(--panel);
+  color: var(--ink);
+}
+
+.btn:where(.w-variant-5827e717-dcbf-4fde-30b3-3868982a9fcf) {
+border-width: var(--_sizes---size-hair);
+  border-color: var(--clear);
+  background-color: var(--panel);
+  color: var(--ink);
+}
+
+.btn:where(.w-variant-f3b3c09b-0a63-e30e-5b09-712003099170) {
+min-height: var(--_sizes---size-button-compact);
+  padding-right: var(--_spacing---space-button-end-compact);
+  padding-left: var(--_spacing---space-button-start-compact);
+  border-width: var(--_sizes---size-hair);
+  border-color: var(--line);
+  background-color: var(--panel);
+  color: var(--ink);
+}
+
+.btn:where(.w-variant-ff9b39e0-eec9-55e1-e54c-e8fe8e58b057) {
+min-height: var(--_sizes---size-button-compact);
+  padding-right: var(--_spacing---space-button-end-compact);
+  padding-left: var(--_spacing---space-button-start-compact);
+}
+
+.btn:where(.w-variant-4ad1b3f9-9039-d502-f429-8db5e605ee6f) {
+border-color: var(--graphite);
+  background-color: var(--graphite);
+  color: var(--on-accent);
+}
+
+.btn:where(.w-variant-0627701a-3d8c-7ab1-6f72-3084baa796e0) {
+border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--panel);
+}
+
+.btn:hover {
+color: var(--accent);
+}
+
+.btn:hover:where(.w-variant-b1581481-3bbd-9fc9-a237-00391584c959), .btn:hover:where(.w-variant-5827e717-dcbf-4fde-30b3-3868982a9fcf), .btn:hover:where(.w-variant-f3b3c09b-0a63-e30e-5b09-712003099170) {
+color: var(--panel);
+}
+
+.btn:hover:where(.w-variant-4ad1b3f9-9039-d502-f429-8db5e605ee6f) {
+color: var(--on-accent);
+}
+
+.btn:hover:where(.w-variant-0627701a-3d8c-7ab1-6f72-3084baa796e0) {
+color: var(--ink);
+}
+
+.btn:active {
+scale: .97;
+}
+
+.btn:focus-visible, .btn[data-wf-focus-visible] {
+outline-color: var(--accent);
+  outline-offset: 3px;
+  outline-width: 2px;
+  outline-style: solid;
+}
+
+.btn_disc {
+width: var(--_sizes---size-disc);
+  height: var(--_sizes---size-disc);
+  color: var(--accent);
+  justify-content: flex-end;
+  align-items: center;
+  display: flex;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.btn_disc:where(.w-variant-b1581481-3bbd-9fc9-a237-00391584c959), .btn_disc:where(.w-variant-5827e717-dcbf-4fde-30b3-3868982a9fcf) {
+color: var(--panel);
+}
+
+.btn_disc:where(.w-variant-f3b3c09b-0a63-e30e-5b09-712003099170) {
+width: var(--_sizes---size-disc-compact);
+  height: var(--_sizes---size-disc-compact);
+  color: var(--panel);
+}
+
+.btn_disc:where(.w-variant-ff9b39e0-eec9-55e1-e54c-e8fe8e58b057) {
+width: var(--_sizes---size-disc-compact);
+  height: var(--_sizes---size-disc-compact);
+}
+
+.btn_disc:where(.w-variant-4ad1b3f9-9039-d502-f429-8db5e605ee6f) {
+color: var(--panel);
+}
+
+.btn_disc:where(.w-variant-0627701a-3d8c-7ab1-6f72-3084baa796e0) {
+color: var(--ink);
+}
+
+.btn_fill {
+width: var(--_sizes---size-fill);
+  border-top-left-radius: var(--_sizes---radius-pill);
+  border-top-right-radius: var(--_sizes---radius-pill);
+  border-bottom-left-radius: var(--_sizes---radius-pill);
+  border-bottom-right-radius: var(--_sizes---radius-pill);
+  background-color: var(--panel);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  transform: translateX(596px);
+}
+
+.btn_fill:where(.w-variant-b1581481-3bbd-9fc9-a237-00391584c959), .btn_fill:where(.w-variant-5827e717-dcbf-4fde-30b3-3868982a9fcf) {
+background-color: var(--ink);
+}
+
+.btn_fill:where(.w-variant-f3b3c09b-0a63-e30e-5b09-712003099170) {
+background-color: var(--ink);
+  transform: translateX(604px);
+}
+
+.btn_fill:where(.w-variant-ff9b39e0-eec9-55e1-e54c-e8fe8e58b057) {
+transform: translateX(604px);
+}
+
+.btn_fill:where(.w-variant-4ad1b3f9-9039-d502-f429-8db5e605ee6f) {
+background-color: var(--ink);
+}
+
+.btn_fillmask {
+left: var(--_spacing---space-disc-inset);
+  right: var(--_spacing---space-disc-inset);
+  height: var(--_sizes---size-disc);
+  border-top-left-radius: var(--_sizes---radius-pill);
+  border-top-right-radius: var(--_sizes---radius-pill);
+  border-bottom-left-radius: var(--_sizes---radius-pill);
+  border-bottom-right-radius: var(--_sizes---radius-pill);
+  margin-top: auto;
+  margin-bottom: auto;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+
+.btn_fillmask:where(.w-variant-b1581481-3bbd-9fc9-a237-00391584c959), .btn_fillmask:where(.w-variant-5827e717-dcbf-4fde-30b3-3868982a9fcf) {
+left: var(--_spacing---space-disc-inset-soft);
+  right: var(--_spacing---space-disc-inset-soft);
+}
+
+.btn_fillmask:where(.w-variant-f3b3c09b-0a63-e30e-5b09-712003099170) {
+left: var(--_spacing---space-disc-inset-soft);
+  right: var(--_spacing---space-disc-inset-soft);
+  height: var(--_sizes---size-disc-compact);
+}
+
+.btn_fillmask:where(.w-variant-ff9b39e0-eec9-55e1-e54c-e8fe8e58b057) {
+height: var(--_sizes---size-disc-compact);
+}
+
+.btn_fillmask:where(.w-variant-4ad1b3f9-9039-d502-f429-8db5e605ee6f) {
+left: var(--_spacing---space-disc-inset-soft);
+  right: var(--_spacing---space-disc-inset-soft);
+}
+
+.btn_icon {
+width: var(--_sizes---size-disc);
+  height: var(--_sizes---size-disc);
+  fill: currentColor;
+  flex: none;
+  display: block;
+}
+
+.btn_icon:where(.w-variant-f3b3c09b-0a63-e30e-5b09-712003099170), .btn_icon:where(.w-variant-ff9b39e0-eec9-55e1-e54c-e8fe8e58b057) {
+width: var(--_sizes---size-disc-compact);
+  height: var(--_sizes---size-disc-compact);
+}
+
+.btn_label {
+font-size: var(--_typography---size-button-label);
+  line-height: var(--_typography---line-height-label);
+  display: block;
+}
+
+.btn_label:where(.w-variant-f3b3c09b-0a63-e30e-5b09-712003099170), .btn_label:where(.w-variant-ff9b39e0-eec9-55e1-e54c-e8fe8e58b057) {
+font-size: var(--_typography---size-button-label-compact);
+}
+
+.counter {
+color: var(--_theme---soft);
+  font-size: var(--_sizes---size-counter);
+  line-height: var(--_typography---line-height-copy);
+  letter-spacing: var(--_typography---tracking-none);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.eyebrow {
+grid-column-gap: var(--_spacing---space-xs);
+  grid-row-gap: var(--_spacing---space-xs);
+  color: var(--_theme---soft);
+  font-size: var(--_typography---size-eyebrow);
+  line-height: var(--_typography---line-height-copy);
+  letter-spacing: var(--_typography---tracking-none);
+  text-transform: uppercase;
+  align-items: center;
+  margin: 0;
+  display: flex;
+}
+
+.eyebrow:before {
+width: var(--_sizes---size-eyebrow-dot);
+  height: var(--_sizes---size-eyebrow-dot);
+  border-top-left-radius: var(--_sizes---radius-round);
+  border-top-right-radius: var(--_sizes---radius-round);
+  border-bottom-left-radius: var(--_sizes---radius-round);
+  border-bottom-right-radius: var(--_sizes---radius-round);
+  background-color: var(--_theme---accent);
+  content: "";
+  flex: none;
+}
+
+.eyebrow.is-plain:before {
+display: none;
+}
+
+.grain {
+opacity: var(--_sizes---opacity-grain);
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  position: absolute;
+  inset: 0;
+}
+
+.grain.is-heavy {
+opacity: var(--_sizes---opacity-grain-heavy);
+}
+
+.grid_12 {
+grid-column-gap: var(--_spacing---space-gutter);
+  grid-template-rows: auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  display: grid;
+}
+
+.link_arrow {
+grid-column-gap: var(--_spacing---space-xs);
+  color: var(--_theme---text);
+  font-size: var(--_typography---size-body);
+  line-height: var(--_typography---line-height-copy);
+  letter-spacing: var(--_typography---tracking-body);
+  align-items: center;
+  text-decoration-line: none;
+  transition: column-gap .4s cubic-bezier(.22, 1, .36, 1);
+  display: inline-flex;
+}
+
+.link_arrow:hover {
+grid-column-gap: var(--_spacing---space-s);
+}
+
+.link_arrow:focus-visible, .link_arrow[data-wf-focus-visible] {
+outline-color: var(--_theme---accent);
+  outline-offset: 3px;
+  outline-width: 2px;
+  outline-style: solid;
+}
+
+.link_line {
+color: var(--_theme---text);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  text-decoration-line: none;
+  transition: background-size .45s cubic-bezier(.22, 1, .36, 1);
+}
+
+.link_line:hover {
+background-position-x: 0%;
+  background-size: 100% 1px;
+}
+
+.link_line:focus-visible, .link_line[data-wf-focus-visible] {
+outline-color: var(--_theme---accent);
+  outline-offset: 3px;
+  outline-width: 2px;
+  outline-style: solid;
+}
+
+.rule {
+height: var(--_sizes---size-hair);
+  background-color: var(--_theme---line);
+}
+
+.seam {
+z-index: 2;
+  height: var(--_sizes---size-seam);
+  background-color: var(--_theme---background);
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  -webkit-mask-size: auto 100%;
+  mask-size: auto 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+}
+
+.seam.is-bottom {
+top: calc(100% - 1px);
+  -webkit-mask-image: url("../img/seam-bottom.png");
+  mask-image: url("../img/seam-bottom.png");
+}
+
+.seam.is-top {
+bottom: calc(100% - 1px);
+  -webkit-mask-image: url("../img/seam-top.png");
+  mask-image: url("../img/seam-top.png");
+}
+
+.shell {
+width: 100%;
+  max-width: var(--_sizes---size-container);
+  padding-right: var(--_spacing---space-gutter);
+  padding-left: var(--_spacing---space-gutter);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.status {
+grid-column-gap: var(--_spacing---space-xs);
+  grid-row-gap: var(--_spacing---space-xs);
+  color: var(--_theme---soft);
+  font-size: var(--_typography---size-meta);
+  line-height: var(--_typography---line-height-copy);
+  letter-spacing: var(--_typography---tracking-body);
+  align-items: center;
+  margin: 0;
+  display: flex;
+}
+
+.t_body {
+font-size: var(--_typography---size-body);
+  line-height: var(--_typography---line-height-copy);
+  letter-spacing: var(--_typography---tracking-body);
+  margin: 0;
+}
+
+.t_body.is-soft {
+color: var(--_theme---soft);
+}
+
+.t_display {
+font-size: var(--_typography---size-section);
+  line-height: var(--_typography---line-height-section);
+  font-weight: var(--_typography---weight-sans);
+  letter-spacing: var(--_typography---tracking-heading);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.t_display.is-soft {
+color: var(--_theme---soft-display);
+}
+
+.t_heading {
+font-size: var(--_typography---size-heading);
+  line-height: var(--_typography---line-height-heading);
+  font-weight: var(--_typography---weight-sans);
+  letter-spacing: var(--_typography---tracking-heading);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.t_heading.is-soft {
+color: var(--_theme---soft-display);
+}
+
+.t_lead {
+font-size: var(--_typography---size-lead);
+  line-height: var(--_typography---line-height-copy);
+  letter-spacing: var(--_typography---tracking-body);
+  margin: 0;
+}
+
+.t_lead.is-soft {
+color: var(--_theme---soft);
+}
+
+.t_mega {
+font-size: var(--_typography---size-mega);
+  line-height: var(--_typography---line-height-mega);
+  font-weight: var(--_typography---weight-sans);
+  letter-spacing: var(--_typography---tracking-heading);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.t_mega.is-soft {
+color: var(--_theme---soft-display);
+}
+
+.t_meta {
+color: var(--_theme---soft);
+  font-size: var(--_typography---size-meta);
+  line-height: var(--_typography---line-height-copy);
+  letter-spacing: var(--_typography---tracking-body);
+  margin: 0;
+}
+
+.t_narrative {
+font-size: var(--_typography---size-narrative);
+  line-height: var(--_typography---line-height-narrative);
+  font-weight: var(--_typography---weight-sans);
+  letter-spacing: var(--_typography---tracking-heading);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.t_narrative.is-soft {
+color: var(--_theme---soft-display);
+}
+
+.t_title {
+font-size: var(--_typography---size-title);
+  line-height: var(--_typography---line-height-title);
+  font-weight: var(--_typography---weight-sans);
+  letter-spacing: var(--_typography---tracking-heading);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.t_title.is-soft {
+color: var(--_theme---soft-display);
+}
+
+.btn_caption {
+opacity: var(--_sizes---opacity-caption);
+  font-size: var(--_typography---size-button-caption);
+  line-height: var(--_typography---line-height-caption);
+  display: block;
+}
+
+.btn_text {
+z-index: 1;
+  flex-direction: column;
+  min-width: 0;
+  display: flex;
+  position: relative;
+}
+
+.link_arrow_icon {
+width: var(--_sizes---size-arrow);
+  height: var(--_sizes---size-arrow);
+  fill: currentColor;
+  flex: none;
+  display: block;
+}
+
+.page_main {
+background-color: var(--paper);
+  display: block;
+}
+
+.skip_link {
+left: var(--_spacing---space-s);
+  top: var(--_spacing---space-s);
+  z-index: var(--_sizes---z-skip);
+  padding: var(--_spacing---space-s) var(--_spacing---space-l);
+  border-radius: var(--_sizes---radius-pill);
+  background-color: var(--ink);
+  color: var(--paper);
+  font-size: var(--_typography---size-meta);
+  line-height: var(--_typography---line-height-copy);
+  position: fixed;
+  transform: translateY(-200%);
+}
+
+.skip_link:focus {
+outline-color: var(--accent);
+  outline-offset: 3px;
+  outline-width: 2px;
+  outline-style: solid;
+  transform: translateY(0);
+}
+
+.status_dot {
+width: var(--_sizes---size-dot-mark);
+  height: var(--_sizes---size-dot-mark);
+  border-radius: var(--_sizes---radius-round);
+  background-color: var(--status);
+  flex: none;
+  position: relative;
+}
+
+.status_ring {
+border-top-left-radius: var(--_sizes---radius-round);
+  border-top-right-radius: var(--_sizes---radius-round);
+  border-bottom-left-radius: var(--_sizes---radius-round);
+  border-bottom-right-radius: var(--_sizes---radius-round);
+  background-color: var(--status);
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+}
+
+.btn_submit {
+z-index: 3;
+  border-top-left-radius: var(--_sizes---radius-pill);
+  border-top-right-radius: var(--_sizes---radius-pill);
+  border-bottom-left-radius: var(--_sizes---radius-pill);
+  border-bottom-right-radius: var(--_sizes---radius-pill);
+  color: #0000;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  font-size: inherit;
+  background-color: #0000;
+  border-style: none;
+  border-width: 0;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  inset: 0;
+}
+
+.btn_submit:focus-visible, .btn_submit[data-wf-focus-visible] {
+outline-color: var(--accent);
+  outline-offset: 3px;
+  outline-width: 2px;
+  outline-style: solid;
+}
+
+@media screen and (max-width: 991px) {
+  body {
+  --_typography---font-sans: "Instrument Sans", sans-serif;
+      --_typography---size-body: 16px;
+      --_typography---line-height-body: 1.4;
+      --_typography---weight-sans: 500;
+      --_typography---tracking-body: -.01em;
+      --_typography---size-section: 56px;
+      --_typography---line-height-section: .95;
+      --_typography---tracking-heading: -.05em;
+      --_typography---size-title: 25.82px;
+      --_typography---line-height-title: 1.02;
+      --_typography---size-heading: 20px;
+      --_typography---line-height-heading: 1.1;
+      --_typography---size-lead: 18px;
+      --_typography---line-height-copy: 1.35;
+      --_typography---size-meta: 14px;
+      --_typography---size-button-label: 17px;
+      --_typography---line-height-label: 1.2;
+      --_typography---size-button-label-compact: 16px;
+      --_typography---size-chip: 15px;
+      --_typography---tracking-none: 0em;
+      --_typography---size-eyebrow: 12px;
+      --_typography---size-dotcover-glyph: 21vw;
+      --_typography---line-height-one: 1;
+      --_typography---size-dotcover-large: 40vw;
+      --_typography---size-dotcover-wide: 22vw;
+      --_typography---size-outro-small: clamp(28px, calc(16px + 2.6vw), 64px);
+      --_typography---size-price: var(--_typography---size-section);
+      --_typography---size-narrative: 30.85px;
+      --_typography---line-height-narrative: 1;
+      --_typography---size-prose-text: 18px;
+      --_typography---line-height-prose: 1.6;
+      --_typography---size-prose-title: var(--_typography---size-title);
+      --_typography---size-rich-h3: 1.17em;
+      --_typography---size-prose-quote: var(--_typography---size-heading);
+      --_typography---line-height-prose-quote: 1.35;
+      --_typography---size-contact-title: var(--_typography---size-section);
+      --_typography---size-section-fit: min(var(--_typography---size-section), 5.16vw);
+      --_typography---size-jobs-title: 56px;
+      --_typography---size-lost-title: 56px;
+      --_typography---size-mega: 70.1px;
+      --_typography---line-height-mega: .92;
+      --_typography---size-journal-title: var(--_typography---size-mega);
+      --_typography---size-util-title-long: 44px;
+      --_typography---size-work-title: clamp(3rem, 1rem + 7vw, 9rem);
+      --_typography---line-height-statement: 1.12;
+      --_typography---line-height-overview: 1.08;
+      --_typography---size-button-caption: 12px;
+      --_typography---line-height-caption: 1.3;
+      --_typography---size-fact: 14px;
+      --_typography---size-stat-unit: 24px;
+      --_typography---size-stat: 88px;
+      --_typography---size-case-title: 70px;
+      --_typography---font-mono: "Geist Mono", sans-serif;
+      --_typography---size-nav-name: 16px;
+      --_typography---tracking-nav: -.03em;
+      --_typography---size-wordmark: calc((min(100vw, var(--_sizes---size-container)) - 2 * var(--_spacing---space-gutter)) * .2031);
+      --_typography---line-height-wordmark: .74;
+      --_typography---size-display: 38px;
+      --_typography---line-height-display: 1.02;
+      --_typography---size-lost: 34vw;
+      --_typography---size-menu-foot: 14px;
+      --_typography---size-menu-label: 12px;
+      --_typography---size-menu-link: clamp(24px, calc(21.6px + .55vw), 30px);
+      --_typography---size-nav-menu: 15px;
+      --_typography---size-outro-word: 24vw;
+      --_typography---size-switch-side: clamp(64px, calc(32px + 7vw), 144px);
+      --_typography---size-work-gap-text: calc(var(--_sizes---size-work-card-h) * .085);
+      --_spacing---space-l: 24px;
+      --_spacing---space-s: 12px;
+      --_spacing---space-section: 77.56px;
+      --_spacing---space-nav-clear: 100px;
+      --_spacing---space-approach-top: calc(var(--_spacing---space-section) + var(--_sizes---size-seam));
+      --_spacing---space-page-top: calc(var(--_spacing---space-gutter) * 2 + 48px);
+      --_spacing---space-jobs-hero: 56px;
+      --_spacing---space-journal-top: calc(var(--_spacing---space-page-top) + var(--_spacing---space-gutter) * 1.7);
+      --_spacing---space-shell-side: calc(var(--_spacing---space-gutter) + max(0px, calc((100% - var(--_sizes---size-container)) / 2)));
+      --_spacing---space-journal-bottom-space-l-calc: calc(var(--_spacing---space-journal-bottom) - var(--_spacing---space-l));
+      --_spacing---space-journal-panes-bleed: calc(50% - 50vw);
+      --_spacing---space-gutter: 32px;
+      --_spacing---space-util-pass: 100svh;
+      --_spacing---space-util-card: 20px;
+      --_spacing---space-form-gap: 20px;
+      --_spacing---radius-panel: var(--_spacing---space-gutter);
+      --_spacing---space-button-gap: 14px;
+      --_spacing---space-m: 16px;
+      --_spacing---space-button-end: 60px;
+      --_spacing---space-button-start: 20px;
+      --_spacing---space-button-end-compact: 52px;
+      --_spacing---space-button-start-compact: 18px;
+      --_spacing---space-xs: 8px;
+      --_spacing---space-disc-inset: 2px;
+      --_spacing---space-disc-inset-soft: 3px;
+      --_spacing---space-chip: 16px;
+      --_spacing---space-xs-calc: calc(-1 * var(--_spacing---space-xs));
+      --_spacing---space-choice: 19px;
+      --_spacing---space-choice-gap: 8px;
+      --_spacing---space-field-x: 19px;
+      --_spacing---space-2xs: 4px;
+      --_spacing---space-head: 72px;
+      --_spacing---space-split: 56px;
+      --_spacing---space-head-gap: 42px;
+      --_spacing---space-lost-gap: 24px;
+      --_spacing---space-pill-pad: 10px;
+      --_spacing---space-pill-spaced: 1em;
+      --_spacing---space-process-list: 64px;
+      --_spacing---space-process-head: calc(var(--_spacing---space-nav-clear) + 26px);
+      --_spacing---space-prose-top: calc(var(--_spacing---space-gutter) * 2);
+      --_spacing---space-prose-head: 2.4em;
+      --_spacing---space-prose-head-after: .6em;
+      --_spacing---space-rich-h3: 1em;
+      --_spacing---space-prose-gap: 1.25em;
+      --_spacing---space-prose-item: .5em;
+      --_spacing---space-prose-list: 1.4em;
+      --_spacing---space-about-hint: 72px;
+      --_spacing---space-hero-bottom: 40px;
+      --_spacing---space-work-top: calc(var(--_spacing---space-nav-top) + var(--_sizes---size-pill) + 32px);
+      --_spacing---space-gutter-half: calc(var(--_spacing---space-gutter) / 2);
+      --_spacing---space-title-gap: 53px;
+      --_spacing---space-faq-row: 20px;
+      --_spacing---space-gutter-third: calc(var(--_spacing---space-gutter) / 3);
+      --_spacing---space-about-title: .2em;
+      --_spacing---space-journal-rule: calc(var(--_spacing---space-gutter) * 2);
+      --_spacing---space-util-title-bleed: -8px;
+      --_spacing---space-work-title: 56px;
+      --_spacing---space-work-heading: calc(var(--_spacing---space-work-top) + 40px);
+      --_spacing---space-util-stack: 40px;
+      --_spacing---space-about-gap: var(--_spacing---space-gutter);
+      --_spacing---space-approach-gap: calc(var(--_spacing---space-gutter) * 2.6);
+      --_spacing---space-disc-gap: 8px;
+      --_spacing---space-case-gap: 100px;
+      --_spacing---space-case-card: 24px;
+      --_spacing---space-contact-gap: calc(var(--_spacing---space-gutter) * 1.4);
+      --_spacing---space-field-gap: 8px;
+      --_spacing---space-fact: 16px;
+      --_spacing---space-faq-group: var(--_spacing---space-l);
+      --_spacing---space-copy-gap: 42px;
+      --_spacing---space-footer-grid: calc(var(--_spacing---space-gutter) * 1.4);
+      --_spacing---space-pill-end: 16px;
+      --_spacing---space-wordmark-bottom: 30px;
+      --_spacing---space-wordmark-bleed: calc(var(--_typography---size-wordmark) * -.0764);
+      --_spacing---space-rule-top: 43px;
+      --_spacing---space-art-bottom: calc(var(--_spacing---space-foot-bottom) + var(--_sizes---size-hair) + var(--_spacing---space-wordmark-bottom) + var(--_typography---size-wordmark) * .2218);
+      --_spacing---space-art-pull: 0px;
+      --_spacing---space-art-bleed: 0px;
+      --_spacing---space-status-gap: 12px;
+      --_spacing---space-row: 6px;
+      --_spacing---space-wordmark-top: 41px;
+      --_spacing---space-foot-bottom: 30px;
+      --_spacing---space-jobs-card: 43px;
+      --_spacing---space-features-head: calc(var(--_spacing---space-gutter) * 1.4);
+      --_spacing---space-lost-bar: 20px;
+      --_spacing---space-gutter-neg: calc(var(--_spacing---space-gutter) * -1);
+      --_spacing---space-tool-gap: 8px;
+      --_spacing---space-link: 14px;
+      --_spacing---space-actions-pad: 5px;
+      --_spacing---space-pill-gap: 6px;
+      --_spacing---space-nav-top: 43px;
+      --_spacing---space-menu-start: 14px;
+      --_spacing---space-menu-end: 14px;
+      --_spacing---space-outro-bottom: 64px;
+      --_spacing---space-note-top: calc(var(--_spacing---space-gutter) * 1.35);
+      --_spacing---space-gutter-half-space-gutter-third-calc: calc(var(--_spacing---space-gutter-third) + var(--_spacing---space-gutter-half));
+      --_spacing---space-plan-rows: calc(var(--_spacing---space-gutter));
+      --_spacing---space-list: 14px;
+      --_spacing---space-gutter-pct-150: calc(var(--_spacing---space-gutter) * 1.5);
+      --_spacing---space-journal-top-space-section-calc: calc(var(--_spacing---space-journal-top) - var(--_spacing---space-section));
+      --_spacing---space-article-head: var(--_spacing---space-m);
+      --_spacing---space-process-art-edge: 5.5vw;
+      --_spacing---space-process-step: 16px;
+      --_spacing---space-road-head: calc(var(--_spacing---space-gutter) * 1.6);
+      --_spacing---space-road: 25px;
+      --_spacing---space-hero-gap: 32px;
+      --_spacing---space-more-pad: calc(var(--_spacing---space-gutter) * .8);
+      --_spacing---space-more-head: calc(var(--_spacing---space-gutter) * 1.4);
+      --_spacing---space-step-side: min(var(--_spacing---space-gutter), 2.99vw);
+      --_spacing---space-steps-head: calc(var(--_spacing---space-gutter) * 1.4);
+      --_spacing---space-switch-card: calc(var(--_spacing---space-gutter) * 1.5);
+      --_spacing---space-switch-pad: calc(var(--_spacing---space-gutter) * 1.7);
+      --_spacing---space-switch-gap: clamp(20px, 4vw, 56px);
+      --_spacing---space-tool-pad: 14px;
+      --_spacing---space-page-top-neg: calc(var(--_spacing---space-page-top) * -1);
+      --_spacing---space-work-grid: 56px;
+      --_spacing---space-polaroid-end: clamp(32px, 7vw, 144px);
+      --_spacing---space-work-drop: calc(var(--_sizes---size-work-unit) * 1.1952);
+      --_spacing---space-work-bottom: 32px;
+      --_spacing---space-journal-bottom: calc(var(--_spacing---space-gutter) * 1.7);
+      --_spacing---space-process-dots: 56px;
+      --_sizes---size-disc-s: 20px;
+      --_sizes---radius-round: 50%;
+      --_sizes---size-disc-l: 56px;
+      --_sizes---size-disc-m: 36px;
+      --_sizes---size-jobs-hero: 78svh;
+      --_sizes---size-runway: 260svh;
+      --_sizes---size-process-runway: 440vh;
+      --_sizes---size-page-hero: min(100svh, 960px);
+      --_sizes---size-util-sample: 140px;
+      --_sizes---radius-well: calc(var(--_spacing---space-gutter) - var(--_spacing---space-gutter-third));
+      --_sizes---size-util-form: 560px;
+      --_sizes---size-lead-min: 22rem;
+      --_sizes---size-button: 52px;
+      --_sizes---size-border: 2px;
+      --_sizes---radius-pill: 999px;
+      --_sizes---size-hair: 1px;
+      --_sizes---size-button-compact: 44px;
+      --_sizes---size-disc: 44px;
+      --_sizes---size-disc-compact: 36px;
+      --_sizes---size-fill: 640px;
+      --_sizes---size-eyebrow-dot: 6px;
+      --_sizes---size-chip-h: 36px;
+      --_sizes---size-field: 52px;
+      --_sizes---size-area: 128px;
+      --_sizes---size-radio: 18px;
+      --_sizes---size-counter: 12px;
+      --_sizes---size-util-tap: 40px;
+      --_sizes---size-plus: 12px;
+      --_sizes---size-plus-line: 1.5px;
+      --_sizes---size-plus-line-neg-half: calc(var(--_sizes---size-plus-line) / -2);
+      --_sizes---size-plus-neg-half: calc(var(--_sizes---size-plus) / -2);
+      --_sizes---opacity-grain: 9%;
+      --_sizes---opacity-grain-heavy: 22%;
+      --_sizes---size-dot-mark: 9px;
+      --_sizes---size-container: 1720px;
+      --_sizes---size-loupe-folded: min(40vw, 290px);
+      --_sizes---size-loupe-front: min(43vw, 310px, calc(80svh * .576));
+      --_sizes---size-loupe-standing: min(50vw, 360px);
+      --_sizes---radius-tile: 8px;
+      --_sizes---size-pill-text: 13px;
+      --_sizes---size-tick: 20px;
+      --_sizes---size-tile-min: 283px;
+      --_sizes---size-bar-gap: calc(100lvh - 100svh);
+      --_sizes---size-prose: 672px;
+      --_sizes---size-sticky: calc(var(--_spacing---space-page-top) + var(--_spacing---space-gutter-half));
+      --_sizes---size-seam: 160px;
+      --_sizes---size-util-chip: 96px;
+      --_sizes---size-lead-text: 34rem;
+      --_sizes---size-card-text: 28ch;
+      --_sizes---size-lead-w: 420px;
+      --_sizes---size-faq-note: 36ch;
+      --_sizes---size-faq-answer: 40rem;
+      --_sizes---size-footer-blurb: 305px;
+      --_sizes---size-journal-note: 40ch;
+      --_sizes---size-lost-text: 360px;
+      --_sizes---size-aside: 400px;
+      --_sizes---size-util-measure: 62ch;
+      --_sizes---size-footer-title: 16ch;
+      --_sizes---size-jobs-card-title-max: 8em;
+      --_sizes---size-article-title: 18ch;
+      --_sizes---size-cta-title: 15ch;
+      --_sizes---size-case-intro: 40ch;
+      --_sizes---size-road-intro: 34ch;
+      --_sizes---size-switch-text: 38rem;
+      --_sizes---size-mega-times-ratio-about-sub: calc(var(--_typography---size-mega) * var(--_sizes---ratio-about-sub));
+      --_sizes---size-jobs-title-max: 6.4em;
+      --_sizes---size-service-title: 6em;
+      --_sizes---size-util-title-max: 9em;
+      --_sizes---size-tap: 40px;
+      --_sizes---size-bar: 2px;
+      --_sizes---size-statement: 34ch;
+      --_sizes---size-about-lead: 30ch;
+      --_sizes---size-service-sub: 26ch;
+      --_sizes---size-outro-line: 34ch;
+      --_sizes---size-util-bar: 14px;
+      --_sizes---size-util-dots: 220px;
+      --_sizes---size-about-copy: 576px;
+      --_sizes---size-about-hint: 4rem;
+      --_sizes---size-card-art: 48px;
+      --_sizes---opacity-caption: 80%;
+      --_sizes---size-quote-bar: 24px;
+      --_sizes---size-quote-line: 2px;
+      --_sizes---size-case-frame-w: 84%;
+      --_sizes---size-case-frame-radius: var(--_spacing---radius-panel);
+      --_sizes---size-case-glow: 120svh;
+      --_sizes---size-card-min: 220px;
+      --_sizes---radius-chip: calc(var(--_sizes---radius-well) - var(--_sizes---size-swatch-pad));
+      --_sizes---size-swatch-pad: 14px;
+      --_sizes---size-case-phone: 26vw;
+      --_sizes---size-case-bezel: 8px;
+      --_sizes---radius-case-phone: 36px;
+      --_sizes---size-case-phone-flow: 260px;
+      --_sizes---radius-case-phone-size-case-bezel-calc: calc(var(--_sizes---radius-case-phone) - var(--_sizes---size-case-bezel));
+      --_sizes---size-case-frame-size-case-hold-calc: calc(var(--_sizes---size-case-frame) + var(--_sizes---size-case-hold));
+      --_sizes---size-case-frame-max: max(0px, calc((100svh - var(--_sizes---size-case-frame)) / 2));
+      --_sizes---size-avatar: 58px;
+      --_sizes---size-chevron: 16px;
+      --_sizes---size-chevron-neg-half: calc(var(--_sizes---size-chevron) / -2);
+      --_sizes---size-util-num-space-s-calc: calc(var(--_sizes---size-util-num) + var(--_spacing---space-s));
+      --_sizes---size-util-num: 28px;
+      --_sizes---size-chip-faq: 32px;
+      --_sizes---size-pill: 48px;
+      --_sizes---size-mark: 18px;
+      --_sizes---size-tile: 28px;
+      --_sizes---size-seam-calc: calc(100svh + var(--_sizes---size-seam));
+      --_sizes---size-copy: calc(54vw - 2 * var(--_spacing---space-gutter));
+      --_sizes---size-art-wide-bleed: min(0px, calc((var(--_sizes---size-container) - 100vw) / 2));
+      --_sizes---size-art: 46vw;
+      --_sizes---size-hobby-min: 459px;
+      --_sizes---size-hobby-lead-min: 640px;
+      --_sizes---size-hobby-art: 140px;
+      --_sizes---size-hobby-art-lead: 280px;
+      --_sizes---size-hobby-text: 32ch;
+      --_sizes---size-jobs-icon: 58px;
+      --_sizes---size-jobs-glyph: 24px;
+      --_sizes---size-empty: 480px;
+      --_sizes---size-arrow: 16px;
+      --_sizes---size-menu-close: 40px;
+      --_sizes---size-menu-dot: 8px;
+      --_sizes---size-menu-x: 16px;
+      --_sizes---size-bars: 18px;
+      --_sizes---size-contact-h: 38px;
+      --_sizes---size-contact-icon: 18px;
+      --_sizes---size-menu: min(480px, calc(100vw - 2 * var(--_spacing---space-gutter)));
+      --_sizes---size-reveal: 96px;
+      --_sizes---size-odo: 1.2em;
+      --_sizes---size-loupe: min(56vw, 360px);
+      --_sizes---size-loupe-h: 40svh;
+      --_sizes---size-util-pass: 480px;
+      --_sizes---size-util-pass-glyph: 28px;
+      --_sizes---size-util-pass-mark: 56px;
+      --_sizes---size-polaroid: clamp(272px, min(32vw, 55svh), 480px);
+      --_sizes---size-polaroid-times-ratio-polaroid-side: calc(var(--_sizes---size-polaroid) * var(--_sizes---ratio-polaroid-side));
+      --_sizes---size-polaroid-times-ratio-polaroid-foot: calc(var(--_sizes---size-polaroid) * var(--_sizes---ratio-polaroid-foot));
+      --_sizes---size-polaroid-times-ratio-polaroid-caption: calc(var(--_sizes---size-polaroid) * var(--_sizes---ratio-polaroid-caption));
+      --_sizes---size-meta-dot: 4px;
+      --_sizes---size-process-art: min(78vw, 38svh);
+      --_sizes---position-process-art-top: calc(var(--_sizes---position-process-arc) + var(--_spacing---space-process-dots));
+      --_sizes---size-process-dot: 10px;
+      --_sizes---pos-process-cx-size-process-ring-calc: calc(var(--_sizes---position-process-cx) - var(--_sizes---size-process-ring));
+      --_sizes---size-process-ring-double: calc(var(--_sizes---size-process-ring) * 2);
+      --_sizes---size-process-ring-neg: calc(var(--_sizes---size-process-ring) * -1);
+      --_sizes---size-process-bar: 1px;
+      --_sizes---position-process-ring-left: calc(50% - var(--_sizes---size-process-ring));
+      --_sizes---position-process-ring-top: calc(var(--_sizes---position-process-arc) - var(--_sizes---size-process-ring-double));
+      --_sizes---position-process-copy: var(--_spacing---space-gutter);
+      --_sizes---size-process-copy: calc(100% - 2 * var(--_spacing---space-gutter));
+      --_sizes---size-process-pill-gap: 8px;
+      --_sizes---position-process-cx: calc(var(--_sizes---size-process-ring) * -.42);
+      --_sizes---position-process-wheel-top: calc(var(--_sizes---position-process-arc) - var(--_sizes---size-process-ring));
+      --_sizes---size-service-bar: 60px;
+      --_sizes---size-feature-min: 240px;
+      --_sizes---size-feature-icon: 52px;
+      --_sizes---size-feature-glyph: 24px;
+      --_sizes---size-service-glyph: 42%;
+      --_sizes---size-more-arrow: 56px;
+      --_sizes---size-more-glyph: 56px;
+      --_sizes---size-step-min: 200px;
+      --_sizes---size-step-dot: 10px;
+      --_sizes---size-step-rail: 1px;
+      --_sizes---z-skip: 30;
+      --_sizes---size-switch-times-ratio-switch-knob: calc(var(--_sizes---size-switch) * var(--_sizes---ratio-switch-knob));
+      --_sizes---opacity-side-off: 12%;
+      --_sizes---size-switch: clamp(120px, calc(80px + 6vw), 176px);
+      --_sizes---size-switch-times-ratio-switch-pad: calc(var(--_sizes---size-switch) * var(--_sizes---ratio-switch-pad));
+      --_sizes---size-tool-h: 36px;
+      --_sizes---size-work-runway: 600svh;
+      --_sizes---size-work-cell: 4px;
+      --_sizes---size-work-corner: calc(var(--_sizes---size-work-card-h) * .045);
+      --_sizes---size-work-card-h: calc(var(--_sizes---size-work-unit) * 3.5);
+      --_sizes---size-work-gap-frame: 2.5%;
+      --_sizes---size-work-gap-dash: 2px;
+      --_sizes---size-work-corner-pct-60: calc(var(--_sizes---size-work-corner) * .6);
+      --_sizes---size-work-gap-plus: calc(var(--_sizes---size-work-card-h) * .14);
+      --_sizes---size-work-unit: calc(var(--_sizes---size-work-focal) / 19);
+      --_sizes---size-polaroid-persp: 700px;
+      --_sizes---size-service-tile: min(100%, 480px, 52svh);
+      --_sizes---size-perspective: 1100px;
+      --_sizes---size-service-tile-small: 148px;
+      --_sizes---size-stats-label: 36ch;
+      --_sizes---size-structure-art: min(60vw, 420px);
+      --_sizes---size-about-map: 66%;
+      --_sizes---opacity-map: 90%;
+      --_sizes---position-pin-left: 47.5%;
+      --_sizes---position-pin-top: 29.5%;
+      --_sizes---size-pin: 10px;
+      --_sizes---size-pin-neg-half: calc(var(--_sizes---size-pin) / -2);
+      --_sizes---size-work-focal: calc(100svh * .902);
+      --_sizes---size-work-card-w: calc(var(--_sizes---size-work-unit) * 5.6);
+      --_sizes---position-process-arc: calc(var(--_spacing---space-nav-clear) + 48px);
+      --_sizes---size-process-ring: 120vw;
+      --_sizes---position-process-top: 79%;
+      --_sizes---ratio-about-sub: .55;
+      --_sizes---ratio-polaroid-caption: .045;
+      --_sizes---ratio-polaroid-foot: .137;
+      --_sizes---ratio-polaroid-side: .034;
+      --_sizes---ratio-switch-knob: .36;
+      --_sizes---ratio-switch-pad: .05;
+      --_sizes---size-case-frame: min(62.5vw, 92svh);
+      --_sizes---size-case-hold: 70svh;
+      --_sizes---size-case-icon: 14px;
+      --_sizes---size-case-toggle: 40px;
+      --_sizes---size-loupe-stack: calc(var(--_typography---size-outro-word) * 1.4);
+      --_sizes---size-spin: 20px;
+      --_sizes---size-work-arrow: 44px;
+      --_sizes---size-work-pill: 4.5rem;
+      --_sizes---size-work-pill-neg-half: calc(var(--_sizes---size-work-pill) / -2);
+      --_sizes---lh-copy-size-case-toggle-calc: calc(var(--_spacing---space-m) + (var(--_sizes---size-case-toggle) - var(--_sizes---size-counter) * var(--_typography---line-height-copy)) / 2 - var(--_spacing---space-2xs));
+      --_sizes---size-case-toggle-space-m-calc: calc(var(--_spacing---space-m) * 2 + var(--_sizes---size-case-toggle));
+      --_sizes---size-process-blur: 0px;
+      --_sizes---size-process-row: calc(var(--_sizes---position-process-top) * 2);
+  }
+  .btn:hover {
+  color: var(--on-accent);
+  }
+  .btn:hover:where(.w-variant-b1581481-3bbd-9fc9-a237-00391584c959), .btn:hover:where(.w-variant-5827e717-dcbf-4fde-30b3-3868982a9fcf), .btn:hover:where(.w-variant-f3b3c09b-0a63-e30e-5b09-712003099170) {
+  color: var(--ink);
+  }
+  .btn:hover:where(.w-variant-4ad1b3f9-9039-d502-f429-8db5e605ee6f) {
+  color: var(--on-accent);
+  }
+  .btn:hover:where(.w-variant-0627701a-3d8c-7ab1-6f72-3084baa796e0) {
+  color: var(--panel);
+  }
+  .link_arrow:hover {
+  grid-column-gap: var(--_spacing---space-xs);
+  }
+  .link_line:hover {
+  background-position-x: 100%;
+      background-size: 0% 1px;
+  }
+}
+@media screen and (max-width: 767px) {
+  body {
+  --_typography---font-sans: "Instrument Sans", sans-serif;
+      --_typography---size-body: 16px;
+      --_typography---line-height-body: 1.4;
+      --_typography---weight-sans: 500;
+      --_typography---tracking-body: -.01em;
+      --_typography---size-section: 56px;
+      --_typography---line-height-section: .95;
+      --_typography---tracking-heading: -.05em;
+      --_typography---size-title: 25.82px;
+      --_typography---line-height-title: 1.02;
+      --_typography---size-heading: 20px;
+      --_typography---line-height-heading: 1.1;
+      --_typography---size-lead: 18px;
+      --_typography---line-height-copy: 1.35;
+      --_typography---size-meta: 14px;
+      --_typography---size-button-label: 17px;
+      --_typography---line-height-label: 1.2;
+      --_typography---size-button-label-compact: 16px;
+      --_typography---size-chip: 15px;
+      --_typography---tracking-none: 0em;
+      --_typography---size-eyebrow: 12px;
+      --_typography---size-dotcover-glyph: calc(50vw - 38px);
+      --_typography---line-height-one: 1;
+      --_typography---size-dotcover-large: calc(50vw - 38px);
+      --_typography---size-dotcover-wide: calc(50vw - 38px);
+      --_typography---size-outro-small: clamp(28px, calc(16px + 2.6vw), 64px);
+      --_typography---size-price: var(--_typography---size-section);
+      --_typography---size-narrative: 30.85px;
+      --_typography---line-height-narrative: 1;
+      --_typography---size-prose-text: 18px;
+      --_typography---line-height-prose: 1.6;
+      --_typography---size-prose-title: var(--_typography---size-title);
+      --_typography---size-rich-h3: 1.17em;
+      --_typography---size-prose-quote: var(--_typography---size-heading);
+      --_typography---line-height-prose-quote: 1.35;
+      --_typography---size-contact-title: var(--_typography---size-section);
+      --_typography---size-section-fit: min(var(--_typography---size-section), 5.16vw);
+      --_typography---size-jobs-title: 56px;
+      --_typography---size-lost-title: 56px;
+      --_typography---size-mega: 70.1px;
+      --_typography---line-height-mega: .92;
+      --_typography---size-journal-title: var(--_typography---size-mega);
+      --_typography---size-util-title-long: 44px;
+      --_typography---size-work-title: clamp(3rem, 1rem + 7vw, 9rem);
+      --_typography---line-height-statement: 1.12;
+      --_typography---line-height-overview: 1.08;
+      --_typography---size-button-caption: 12px;
+      --_typography---line-height-caption: 1.3;
+      --_typography---size-fact: 14px;
+      --_typography---size-stat-unit: 24px;
+      --_typography---size-stat: 88px;
+      --_typography---size-case-title: 70px;
+      --_typography---font-mono: "Geist Mono", sans-serif;
+      --_typography---size-nav-name: 16px;
+      --_typography---tracking-nav: -.03em;
+      --_typography---size-wordmark: calc((min(100vw, var(--_sizes---size-container)) - 2 * var(--_spacing---space-gutter)) * .2031);
+      --_typography---line-height-wordmark: .74;
+      --_typography---size-display: 32px;
+      --_typography---line-height-display: 1.02;
+      --_typography---size-lost: 34vw;
+      --_typography---size-menu-foot: 14px;
+      --_typography---size-menu-label: 12px;
+      --_typography---size-menu-link: clamp(24px, calc(21.6px + .55vw), 30px);
+      --_typography---size-nav-menu: 15px;
+      --_typography---size-outro-word: 28vw;
+      --_typography---size-switch-side: clamp(64px, calc(32px + 7vw), 144px);
+      --_typography---size-work-gap-text: calc(var(--_sizes---size-work-card-h) * .085);
+      --_spacing---space-l: 24px;
+      --_spacing---space-s: 12px;
+      --_spacing---space-section: 77.56px;
+      --_spacing---space-nav-clear: 100px;
+      --_spacing---space-approach-top: calc(var(--_spacing---space-section) + var(--_sizes---size-seam));
+      --_spacing---space-page-top: calc(var(--_spacing---space-gutter) * 2 + 48px);
+      --_spacing---space-jobs-hero: 56px;
+      --_spacing---space-journal-top: calc(var(--_spacing---space-page-top) + var(--_spacing---space-gutter) * 1.7);
+      --_spacing---space-shell-side: calc(var(--_spacing---space-gutter) + max(0px, calc((100% - var(--_sizes---size-container)) / 2)));
+      --_spacing---space-journal-bottom-space-l-calc: calc(var(--_spacing---space-journal-bottom) - var(--_spacing---space-l));
+      --_spacing---space-journal-panes-bleed: calc(50% - 50vw);
+      --_spacing---space-gutter: 24px;
+      --_spacing---space-util-pass: 100svh;
+      --_spacing---space-util-card: 20px;
+      --_spacing---space-form-gap: 20px;
+      --_spacing---radius-panel: var(--_spacing---space-gutter);
+      --_spacing---space-button-gap: 14px;
+      --_spacing---space-m: 16px;
+      --_spacing---space-button-end: 60px;
+      --_spacing---space-button-start: 20px;
+      --_spacing---space-button-end-compact: 52px;
+      --_spacing---space-button-start-compact: 18px;
+      --_spacing---space-xs: 8px;
+      --_spacing---space-disc-inset: 2px;
+      --_spacing---space-disc-inset-soft: 3px;
+      --_spacing---space-chip: 16px;
+      --_spacing---space-xs-calc: calc(-1 * var(--_spacing---space-xs));
+      --_spacing---space-choice: 19px;
+      --_spacing---space-choice-gap: 8px;
+      --_spacing---space-field-x: 19px;
+      --_spacing---space-2xs: 4px;
+      --_spacing---space-head: 48px;
+      --_spacing---space-split: 56px;
+      --_spacing---space-head-gap: 42px;
+      --_spacing---space-lost-gap: 24px;
+      --_spacing---space-pill-pad: 10px;
+      --_spacing---space-pill-spaced: 1em;
+      --_spacing---space-process-list: 64px;
+      --_spacing---space-process-head: calc(var(--_spacing---space-nav-clear) + 26px);
+      --_spacing---space-prose-top: calc(var(--_spacing---space-gutter) * 2);
+      --_spacing---space-prose-head: 2.4em;
+      --_spacing---space-prose-head-after: .6em;
+      --_spacing---space-rich-h3: 1em;
+      --_spacing---space-prose-gap: 1.25em;
+      --_spacing---space-prose-item: .5em;
+      --_spacing---space-prose-list: 1.4em;
+      --_spacing---space-about-hint: 72px;
+      --_spacing---space-hero-bottom: 40px;
+      --_spacing---space-work-top: calc(var(--_spacing---space-nav-top) + var(--_sizes---size-pill) + 32px);
+      --_spacing---space-gutter-half: calc(var(--_spacing---space-gutter) / 2);
+      --_spacing---space-title-gap: 53px;
+      --_spacing---space-faq-row: 20px;
+      --_spacing---space-gutter-third: calc(var(--_spacing---space-gutter) / 3);
+      --_spacing---space-about-title: .2em;
+      --_spacing---space-journal-rule: calc(var(--_spacing---space-gutter) * 1.5);
+      --_spacing---space-util-title-bleed: -8px;
+      --_spacing---space-work-title: 56px;
+      --_spacing---space-work-heading: calc(var(--_spacing---space-work-top) + 40px);
+      --_spacing---space-util-stack: 40px;
+      --_spacing---space-about-gap: var(--_spacing---space-gutter);
+      --_spacing---space-approach-gap: calc(var(--_spacing---space-gutter) * 2.6);
+      --_spacing---space-disc-gap: 8px;
+      --_spacing---space-case-gap: 72px;
+      --_spacing---space-case-card: 24px;
+      --_spacing---space-contact-gap: calc(var(--_spacing---space-gutter) * 1.4);
+      --_spacing---space-field-gap: 8px;
+      --_spacing---space-fact: 16px;
+      --_spacing---space-faq-group: var(--_spacing---space-l);
+      --_spacing---space-copy-gap: 42px;
+      --_spacing---space-footer-grid: calc(var(--_spacing---space-gutter) * 1.4);
+      --_spacing---space-pill-end: 16px;
+      --_spacing---space-wordmark-bottom: 30px;
+      --_spacing---space-wordmark-bleed: calc(var(--_typography---size-wordmark) * -.0764);
+      --_spacing---space-rule-top: 43px;
+      --_spacing---space-art-bottom: calc(var(--_spacing---space-foot-bottom) + var(--_sizes---size-hair) + var(--_spacing---space-wordmark-bottom) + var(--_typography---size-wordmark) * .2218);
+      --_spacing---space-art-pull: 0px;
+      --_spacing---space-art-bleed: 0px;
+      --_spacing---space-status-gap: 12px;
+      --_spacing---space-row: 6px;
+      --_spacing---space-wordmark-top: 41px;
+      --_spacing---space-foot-bottom: 30px;
+      --_spacing---space-jobs-card: 43px;
+      --_spacing---space-features-head: calc(var(--_spacing---space-gutter) * 1.4);
+      --_spacing---space-lost-bar: 20px;
+      --_spacing---space-gutter-neg: calc(var(--_spacing---space-gutter) * -1);
+      --_spacing---space-tool-gap: 8px;
+      --_spacing---space-link: 14px;
+      --_spacing---space-actions-pad: 5px;
+      --_spacing---space-pill-gap: 6px;
+      --_spacing---space-nav-top: 43px;
+      --_spacing---space-menu-start: 14px;
+      --_spacing---space-menu-end: 14px;
+      --_spacing---space-outro-bottom: 64px;
+      --_spacing---space-note-top: calc(var(--_spacing---space-gutter) * 1.35);
+      --_spacing---space-gutter-half-space-gutter-third-calc: calc(var(--_spacing---space-gutter-third) + var(--_spacing---space-gutter-half));
+      --_spacing---space-plan-rows: calc(var(--_spacing---space-gutter));
+      --_spacing---space-list: 14px;
+      --_spacing---space-gutter-pct-150: calc(var(--_spacing---space-gutter) * 1.5);
+      --_spacing---space-journal-top-space-section-calc: calc(var(--_spacing---space-journal-top) - var(--_spacing---space-section));
+      --_spacing---space-article-head: var(--_spacing---space-m);
+      --_spacing---space-process-art-edge: 5.5vw;
+      --_spacing---space-process-step: 16px;
+      --_spacing---space-road-head: calc(var(--_spacing---space-gutter) * 1.6);
+      --_spacing---space-road: 20px;
+      --_spacing---space-hero-gap: 32px;
+      --_spacing---space-more-pad: calc(var(--_spacing---space-gutter) * .8);
+      --_spacing---space-more-head: calc(var(--_spacing---space-gutter) * 1.4);
+      --_spacing---space-step-side: min(var(--_spacing---space-gutter), 2.99vw);
+      --_spacing---space-steps-head: calc(var(--_spacing---space-gutter) * 1.4);
+      --_spacing---space-switch-card: calc(var(--_spacing---space-gutter) * 1.5);
+      --_spacing---space-switch-pad: calc(var(--_spacing---space-gutter) * 1.25);
+      --_spacing---space-switch-gap: clamp(20px, 4vw, 56px);
+      --_spacing---space-tool-pad: 14px;
+      --_spacing---space-page-top-neg: calc(var(--_spacing---space-page-top) * -1);
+      --_spacing---space-work-grid: 40px;
+      --_spacing---space-polaroid-end: clamp(32px, 7vw, 144px);
+      --_spacing---space-work-drop: calc(var(--_sizes---size-work-unit) * 1.1952);
+      --_spacing---space-work-bottom: 24px;
+      --_spacing---space-journal-bottom: calc(var(--_spacing---space-gutter) * 1.7);
+      --_spacing---space-process-dots: 56px;
+      --_sizes---size-disc-s: 20px;
+      --_sizes---radius-round: 50%;
+      --_sizes---size-disc-l: 56px;
+      --_sizes---size-disc-m: 36px;
+      --_sizes---size-jobs-hero: 78svh;
+      --_sizes---size-runway: 260svh;
+      --_sizes---size-process-runway: 440vh;
+      --_sizes---size-page-hero: min(100svh, 960px);
+      --_sizes---size-util-sample: 140px;
+      --_sizes---radius-well: calc(var(--_spacing---space-gutter) - var(--_spacing---space-gutter-third));
+      --_sizes---size-util-form: 560px;
+      --_sizes---size-lead-min: 22rem;
+      --_sizes---size-button: 52px;
+      --_sizes---size-border: 2px;
+      --_sizes---radius-pill: 999px;
+      --_sizes---size-hair: 1px;
+      --_sizes---size-button-compact: 44px;
+      --_sizes---size-disc: 44px;
+      --_sizes---size-disc-compact: 36px;
+      --_sizes---size-fill: 640px;
+      --_sizes---size-eyebrow-dot: 6px;
+      --_sizes---size-chip-h: 36px;
+      --_sizes---size-field: 52px;
+      --_sizes---size-area: 128px;
+      --_sizes---size-radio: 18px;
+      --_sizes---size-counter: 12px;
+      --_sizes---size-util-tap: 40px;
+      --_sizes---size-plus: 12px;
+      --_sizes---size-plus-line: 1.5px;
+      --_sizes---size-plus-line-neg-half: calc(var(--_sizes---size-plus-line) / -2);
+      --_sizes---size-plus-neg-half: calc(var(--_sizes---size-plus) / -2);
+      --_sizes---opacity-grain: 9%;
+      --_sizes---opacity-grain-heavy: 22%;
+      --_sizes---size-dot-mark: 9px;
+      --_sizes---size-container: 1720px;
+      --_sizes---size-loupe-folded: min(40vw, 290px);
+      --_sizes---size-loupe-front: min(43vw, 310px, calc(80svh * .576));
+      --_sizes---size-loupe-standing: min(50vw, 360px);
+      --_sizes---radius-tile: 8px;
+      --_sizes---size-pill-text: 13px;
+      --_sizes---size-tick: 20px;
+      --_sizes---size-tile-min: 283px;
+      --_sizes---size-bar-gap: calc(100lvh - 100svh);
+      --_sizes---size-prose: 672px;
+      --_sizes---size-sticky: calc(var(--_spacing---space-page-top) + var(--_spacing---space-gutter-half));
+      --_sizes---size-seam: 80px;
+      --_sizes---size-util-chip: 96px;
+      --_sizes---size-lead-text: 34rem;
+      --_sizes---size-card-text: 28ch;
+      --_sizes---size-lead-w: 420px;
+      --_sizes---size-faq-note: 36ch;
+      --_sizes---size-faq-answer: 40rem;
+      --_sizes---size-footer-blurb: 305px;
+      --_sizes---size-journal-note: 40ch;
+      --_sizes---size-lost-text: 360px;
+      --_sizes---size-aside: 400px;
+      --_sizes---size-util-measure: 62ch;
+      --_sizes---size-footer-title: 16ch;
+      --_sizes---size-jobs-card-title-max: 8em;
+      --_sizes---size-article-title: 18ch;
+      --_sizes---size-cta-title: 15ch;
+      --_sizes---size-case-intro: 40ch;
+      --_sizes---size-road-intro: 34ch;
+      --_sizes---size-switch-text: 38rem;
+      --_sizes---size-mega-times-ratio-about-sub: calc(var(--_typography---size-mega) * var(--_sizes---ratio-about-sub));
+      --_sizes---size-jobs-title-max: 6.4em;
+      --_sizes---size-service-title: 6em;
+      --_sizes---size-util-title-max: 9em;
+      --_sizes---size-tap: 40px;
+      --_sizes---size-bar: 2px;
+      --_sizes---size-statement: 34ch;
+      --_sizes---size-about-lead: 30ch;
+      --_sizes---size-service-sub: 26ch;
+      --_sizes---size-outro-line: 34ch;
+      --_sizes---size-util-bar: 14px;
+      --_sizes---size-util-dots: 220px;
+      --_sizes---size-about-copy: 576px;
+      --_sizes---size-about-hint: 4rem;
+      --_sizes---size-card-art: 48px;
+      --_sizes---opacity-caption: 80%;
+      --_sizes---size-quote-bar: 24px;
+      --_sizes---size-quote-line: 2px;
+      --_sizes---size-case-frame-w: 84%;
+      --_sizes---size-case-frame-radius: var(--_spacing---radius-panel);
+      --_sizes---size-case-glow: 120svh;
+      --_sizes---size-card-min: 220px;
+      --_sizes---radius-chip: calc(var(--_sizes---radius-well) - var(--_sizes---size-swatch-pad));
+      --_sizes---size-swatch-pad: 14px;
+      --_sizes---size-case-phone: 26vw;
+      --_sizes---size-case-bezel: 8px;
+      --_sizes---radius-case-phone: 24px;
+      --_sizes---size-case-phone-flow: 56vw;
+      --_sizes---radius-case-phone-size-case-bezel-calc: calc(var(--_sizes---radius-case-phone) - var(--_sizes---size-case-bezel));
+      --_sizes---size-case-frame-size-case-hold-calc: calc(var(--_sizes---size-case-frame) + var(--_sizes---size-case-hold));
+      --_sizes---size-case-frame-max: max(0px, calc((100svh - var(--_sizes---size-case-frame)) / 2));
+      --_sizes---size-avatar: 58px;
+      --_sizes---size-chevron: 16px;
+      --_sizes---size-chevron-neg-half: calc(var(--_sizes---size-chevron) / -2);
+      --_sizes---size-util-num-space-s-calc: calc(var(--_sizes---size-util-num) + var(--_spacing---space-s));
+      --_sizes---size-util-num: 28px;
+      --_sizes---size-chip-faq: 32px;
+      --_sizes---size-pill: 48px;
+      --_sizes---size-mark: 18px;
+      --_sizes---size-tile: 28px;
+      --_sizes---size-seam-calc: calc(100svh + var(--_sizes---size-seam));
+      --_sizes---size-copy: calc(54vw - 2 * var(--_spacing---space-gutter));
+      --_sizes---size-art-wide-bleed: min(0px, calc((var(--_sizes---size-container) - 100vw) / 2));
+      --_sizes---size-art: 46vw;
+      --_sizes---size-hobby-min: 459px;
+      --_sizes---size-hobby-lead-min: 640px;
+      --_sizes---size-hobby-art: 140px;
+      --_sizes---size-hobby-art-lead: 140px;
+      --_sizes---size-hobby-text: 32ch;
+      --_sizes---size-jobs-icon: 58px;
+      --_sizes---size-jobs-glyph: 24px;
+      --_sizes---size-empty: 480px;
+      --_sizes---size-arrow: 16px;
+      --_sizes---size-menu-close: 40px;
+      --_sizes---size-menu-dot: 8px;
+      --_sizes---size-menu-x: 16px;
+      --_sizes---size-bars: 18px;
+      --_sizes---size-contact-h: 38px;
+      --_sizes---size-contact-icon: 18px;
+      --_sizes---size-menu: min(480px, calc(100vw - 2 * var(--_spacing---space-gutter)));
+      --_sizes---size-reveal: 96px;
+      --_sizes---size-odo: 1.2em;
+      --_sizes---size-loupe: min(56vw, 360px);
+      --_sizes---size-loupe-h: 40svh;
+      --_sizes---size-util-pass: 480px;
+      --_sizes---size-util-pass-glyph: 28px;
+      --_sizes---size-util-pass-mark: 56px;
+      --_sizes---size-polaroid: clamp(272px, min(32vw, 55svh), 480px);
+      --_sizes---size-polaroid-times-ratio-polaroid-side: calc(var(--_sizes---size-polaroid) * var(--_sizes---ratio-polaroid-side));
+      --_sizes---size-polaroid-times-ratio-polaroid-foot: calc(var(--_sizes---size-polaroid) * var(--_sizes---ratio-polaroid-foot));
+      --_sizes---size-polaroid-times-ratio-polaroid-caption: calc(var(--_sizes---size-polaroid) * var(--_sizes---ratio-polaroid-caption));
+      --_sizes---size-meta-dot: 4px;
+      --_sizes---size-process-art: min(78vw, 38svh);
+      --_sizes---position-process-art-top: calc(var(--_sizes---position-process-arc) + var(--_spacing---space-process-dots));
+      --_sizes---size-process-dot: 10px;
+      --_sizes---pos-process-cx-size-process-ring-calc: calc(var(--_sizes---position-process-cx) - var(--_sizes---size-process-ring));
+      --_sizes---size-process-ring-double: calc(var(--_sizes---size-process-ring) * 2);
+      --_sizes---size-process-ring-neg: calc(var(--_sizes---size-process-ring) * -1);
+      --_sizes---size-process-bar: 1px;
+      --_sizes---position-process-ring-left: calc(50% - var(--_sizes---size-process-ring));
+      --_sizes---position-process-ring-top: calc(var(--_sizes---position-process-arc) - var(--_sizes---size-process-ring-double));
+      --_sizes---position-process-copy: var(--_spacing---space-gutter);
+      --_sizes---size-process-copy: calc(100% - 2 * var(--_spacing---space-gutter));
+      --_sizes---size-process-pill-gap: 8px;
+      --_sizes---position-process-cx: calc(var(--_sizes---size-process-ring) * -.42);
+      --_sizes---position-process-wheel-top: calc(var(--_sizes---position-process-arc) - var(--_sizes---size-process-ring));
+      --_sizes---size-service-bar: 64px;
+      --_sizes---size-feature-min: 0px;
+      --_sizes---size-feature-icon: 52px;
+      --_sizes---size-feature-glyph: 24px;
+      --_sizes---size-service-glyph: 42%;
+      --_sizes---size-more-arrow: 56px;
+      --_sizes---size-more-glyph: 56px;
+      --_sizes---size-step-min: 0px;
+      --_sizes---size-step-dot: 10px;
+      --_sizes---size-step-rail: 1px;
+      --_sizes---z-skip: 30;
+      --_sizes---size-switch-times-ratio-switch-knob: calc(var(--_sizes---size-switch) * var(--_sizes---ratio-switch-knob));
+      --_sizes---opacity-side-off: 12%;
+      --_sizes---size-switch: clamp(120px, calc(80px + 6vw), 176px);
+      --_sizes---size-switch-times-ratio-switch-pad: calc(var(--_sizes---size-switch) * var(--_sizes---ratio-switch-pad));
+      --_sizes---size-tool-h: 36px;
+      --_sizes---size-work-runway: 600svh;
+      --_sizes---size-work-cell: 4px;
+      --_sizes---size-work-corner: calc(var(--_sizes---size-work-card-h) * .045);
+      --_sizes---size-work-card-h: calc(var(--_sizes---size-work-unit) * 3.5);
+      --_sizes---size-work-gap-frame: 2.5%;
+      --_sizes---size-work-gap-dash: 2px;
+      --_sizes---size-work-corner-pct-60: calc(var(--_sizes---size-work-corner) * .6);
+      --_sizes---size-work-gap-plus: calc(var(--_sizes---size-work-card-h) * .14);
+      --_sizes---size-work-unit: calc(var(--_sizes---size-work-focal) / 19);
+      --_sizes---size-polaroid-persp: 700px;
+      --_sizes---size-service-tile: min(100%, 480px, 52svh);
+      --_sizes---size-perspective: 1100px;
+      --_sizes---size-service-tile-small: 148px;
+      --_sizes---size-stats-label: 36ch;
+      --_sizes---size-structure-art: min(60vw, 420px);
+      --_sizes---size-about-map: 66%;
+      --_sizes---opacity-map: 90%;
+      --_sizes---position-pin-left: 47.5%;
+      --_sizes---position-pin-top: 29.5%;
+      --_sizes---size-pin: 10px;
+      --_sizes---size-pin-neg-half: calc(var(--_sizes---size-pin) / -2);
+      --_sizes---size-work-focal: calc(100svh * .902);
+      --_sizes---size-work-card-w: calc(var(--_sizes---size-work-unit) * 5.6);
+      --_sizes---position-process-arc: calc(var(--_spacing---space-nav-clear) + 48px);
+      --_sizes---size-process-ring: 120vw;
+      --_sizes---position-process-top: 79%;
+      --_sizes---ratio-about-sub: .55;
+      --_sizes---ratio-polaroid-caption: .045;
+      --_sizes---ratio-polaroid-foot: .137;
+      --_sizes---ratio-polaroid-side: .034;
+      --_sizes---ratio-switch-knob: .36;
+      --_sizes---ratio-switch-pad: .05;
+      --_sizes---size-case-frame: min(62.5vw, 92svh);
+      --_sizes---size-case-hold: 70svh;
+      --_sizes---size-case-icon: 14px;
+      --_sizes---size-case-toggle: 40px;
+      --_sizes---size-loupe-stack: calc(var(--_typography---size-outro-word) * 1.4);
+      --_sizes---size-spin: 20px;
+      --_sizes---size-work-arrow: 44px;
+      --_sizes---size-work-pill: 4.5rem;
+      --_sizes---size-work-pill-neg-half: calc(var(--_sizes---size-work-pill) / -2);
+      --_sizes---lh-copy-size-case-toggle-calc: calc(var(--_spacing---space-m) + (var(--_sizes---size-case-toggle) - var(--_sizes---size-counter) * var(--_typography---line-height-copy)) / 2 - var(--_spacing---space-2xs));
+      --_sizes---size-case-toggle-space-m-calc: calc(var(--_spacing---space-m) * 2 + var(--_sizes---size-case-toggle));
+      --_sizes---size-process-blur: 0px;
+      --_sizes---size-process-row: calc(var(--_sizes---position-process-top) * 2);
+  }
+}
+@media screen and (max-width: 479px) {
+  body {
+  --_typography---font-sans: "Instrument Sans", sans-serif;
+      --_typography---size-body: 16px;
+      --_typography---line-height-body: 1.4;
+      --_typography---weight-sans: 500;
+      --_typography---tracking-body: -.01em;
+      --_typography---size-section: 43.5px;
+      --_typography---line-height-section: .95;
+      --_typography---tracking-heading: -.05em;
+      --_typography---size-title: 24px;
+      --_typography---line-height-title: 1.02;
+      --_typography---size-heading: 20px;
+      --_typography---line-height-heading: 1.1;
+      --_typography---size-lead: 18px;
+      --_typography---line-height-copy: 1.35;
+      --_typography---size-meta: 14px;
+      --_typography---size-button-label: 17px;
+      --_typography---line-height-label: 1.2;
+      --_typography---size-button-label-compact: 16px;
+      --_typography---size-chip: 15px;
+      --_typography---tracking-none: 0em;
+      --_typography---size-eyebrow: 12px;
+      --_typography---size-dotcover-glyph: calc(50vw - 38px);
+      --_typography---line-height-one: 1;
+      --_typography---size-dotcover-large: calc(50vw - 38px);
+      --_typography---size-dotcover-wide: calc(50vw - 38px);
+      --_typography---size-outro-small: clamp(28px, calc(16px + 2.6vw), 64px);
+      --_typography---size-price: var(--_typography---size-section);
+      --_typography---size-narrative: 28px;
+      --_typography---line-height-narrative: 1;
+      --_typography---size-prose-text: 18px;
+      --_typography---line-height-prose: 1.6;
+      --_typography---size-prose-title: var(--_typography---size-title);
+      --_typography---size-rich-h3: 1.17em;
+      --_typography---size-prose-quote: var(--_typography---size-heading);
+      --_typography---line-height-prose-quote: 1.35;
+      --_typography---size-contact-title: var(--_typography---size-section);
+      --_typography---size-section-fit: min(var(--_typography---size-section), 5.16vw);
+      --_typography---size-jobs-title: 43.5px;
+      --_typography---size-lost-title: 43.5px;
+      --_typography---size-mega: 56px;
+      --_typography---line-height-mega: .92;
+      --_typography---size-journal-title: calc(var(--_typography---size-mega) * .86);
+      --_typography---size-util-title-long: 44px;
+      --_typography---size-work-title: clamp(3rem, 1rem + 7vw, 9rem);
+      --_typography---line-height-statement: 1.12;
+      --_typography---line-height-overview: 1.08;
+      --_typography---size-button-caption: 12px;
+      --_typography---line-height-caption: 1.3;
+      --_typography---size-fact: 14px;
+      --_typography---size-stat-unit: 24px;
+      --_typography---size-stat: 64px;
+      --_typography---size-case-title: 56px;
+      --_typography---font-mono: "Geist Mono", sans-serif;
+      --_typography---size-nav-name: 16px;
+      --_typography---tracking-nav: -.03em;
+      --_typography---size-wordmark: calc((min(100vw, var(--_sizes---size-container)) - 2 * var(--_spacing---space-gutter)) * .2031);
+      --_typography---line-height-wordmark: .74;
+      --_typography---size-display: 30px;
+      --_typography---line-height-display: 1.02;
+      --_typography---size-lost: 38vw;
+      --_typography---size-menu-foot: 14px;
+      --_typography---size-menu-label: 12px;
+      --_typography---size-menu-link: clamp(24px, calc(21.6px + .55vw), 30px);
+      --_typography---size-nav-menu: 15px;
+      --_typography---size-outro-word: 28vw;
+      --_typography---size-switch-side: clamp(64px, calc(32px + 7vw), 144px);
+      --_typography---size-work-gap-text: calc(var(--_sizes---size-work-card-h) * .085);
+      --_spacing---space-l: 24px;
+      --_spacing---space-s: 12px;
+      --_spacing---space-section: 64px;
+      --_spacing---space-nav-clear: 104px;
+      --_spacing---space-approach-top: calc(var(--_spacing---space-section) + var(--_sizes---size-seam));
+      --_spacing---space-page-top: calc(var(--_spacing---space-gutter) * 2 + 48px);
+      --_spacing---space-jobs-hero: 56px;
+      --_spacing---space-journal-top: calc(var(--_spacing---space-page-top) + var(--_spacing---space-gutter) * 1.7);
+      --_spacing---space-shell-side: calc(var(--_spacing---space-gutter) + max(0px, calc((100% - var(--_sizes---size-container)) / 2)));
+      --_spacing---space-journal-bottom-space-l-calc: calc(var(--_spacing---space-journal-bottom) - var(--_spacing---space-l));
+      --_spacing---space-journal-panes-bleed: calc(50% - 50vw);
+      --_spacing---space-gutter: 24px;
+      --_spacing---space-util-pass: 100svh;
+      --_spacing---space-util-card: 16px;
+      --_spacing---space-form-gap: 20px;
+      --_spacing---radius-panel: var(--_spacing---space-gutter);
+      --_spacing---space-button-gap: 14px;
+      --_spacing---space-m: 16px;
+      --_spacing---space-button-end: 60px;
+      --_spacing---space-button-start: 20px;
+      --_spacing---space-button-end-compact: 52px;
+      --_spacing---space-button-start-compact: 18px;
+      --_spacing---space-xs: 8px;
+      --_spacing---space-disc-inset: 2px;
+      --_spacing---space-disc-inset-soft: 3px;
+      --_spacing---space-chip: 16px;
+      --_spacing---space-xs-calc: calc(-1 * var(--_spacing---space-xs));
+      --_spacing---space-choice: 19px;
+      --_spacing---space-choice-gap: 8px;
+      --_spacing---space-field-x: 19px;
+      --_spacing---space-2xs: 4px;
+      --_spacing---space-head: 48px;
+      --_spacing---space-split: 56px;
+      --_spacing---space-head-gap: 42px;
+      --_spacing---space-lost-gap: 24px;
+      --_spacing---space-pill-pad: 10px;
+      --_spacing---space-pill-spaced: 1em;
+      --_spacing---space-process-list: 64px;
+      --_spacing---space-process-head: calc(var(--_spacing---space-nav-clear) + 26px);
+      --_spacing---space-prose-top: calc(var(--_spacing---space-gutter) * 2);
+      --_spacing---space-prose-head: 2.4em;
+      --_spacing---space-prose-head-after: .6em;
+      --_spacing---space-rich-h3: 1em;
+      --_spacing---space-prose-gap: 1.25em;
+      --_spacing---space-prose-item: .5em;
+      --_spacing---space-prose-list: 1.4em;
+      --_spacing---space-about-hint: 40px;
+      --_spacing---space-hero-bottom: 40px;
+      --_spacing---space-work-top: calc(var(--_spacing---space-nav-top) + var(--_sizes---size-pill) + 32px);
+      --_spacing---space-gutter-half: calc(var(--_spacing---space-gutter) / 2);
+      --_spacing---space-title-gap: 53px;
+      --_spacing---space-faq-row: 20px;
+      --_spacing---space-gutter-third: calc(var(--_spacing---space-gutter) / 3);
+      --_spacing---space-about-title: .2em;
+      --_spacing---space-journal-rule: calc(var(--_spacing---space-gutter) * 1.5);
+      --_spacing---space-util-title-bleed: -8px;
+      --_spacing---space-work-title: 56px;
+      --_spacing---space-work-heading: calc(var(--_spacing---space-work-top) + 40px);
+      --_spacing---space-util-stack: 40px;
+      --_spacing---space-about-gap: var(--_spacing---space-gutter);
+      --_spacing---space-approach-gap: calc(var(--_spacing---space-gutter) * 2.6);
+      --_spacing---space-disc-gap: 8px;
+      --_spacing---space-case-gap: 72px;
+      --_spacing---space-case-card: 20px;
+      --_spacing---space-contact-gap: calc(var(--_spacing---space-gutter) * 1.4);
+      --_spacing---space-field-gap: 8px;
+      --_spacing---space-fact: 16px;
+      --_spacing---space-faq-group: var(--_spacing---space-l);
+      --_spacing---space-copy-gap: 23px;
+      --_spacing---space-footer-grid: calc(var(--_spacing---space-gutter) * 1.4);
+      --_spacing---space-pill-end: 16px;
+      --_spacing---space-wordmark-bottom: 11px;
+      --_spacing---space-wordmark-bleed: calc(var(--_typography---size-wordmark) * -.0764);
+      --_spacing---space-rule-top: 25px;
+      --_spacing---space-art-bottom: calc(var(--_spacing---space-foot-bottom) + var(--_sizes---size-hair) + var(--_spacing---space-wordmark-bottom) + var(--_typography---size-wordmark) * .2218);
+      --_spacing---space-art-pull: -12px;
+      --_spacing---space-art-bleed: calc(var(--_spacing---space-gutter) * -1);
+      --_spacing---space-status-gap: 12px;
+      --_spacing---space-row: 6px;
+      --_spacing---space-wordmark-top: 12px;
+      --_spacing---space-foot-bottom: 13px;
+      --_spacing---space-jobs-card: 24px;
+      --_spacing---space-features-head: calc(var(--_spacing---space-gutter) * 1.4);
+      --_spacing---space-lost-bar: 20px;
+      --_spacing---space-gutter-neg: calc(var(--_spacing---space-gutter) * -1);
+      --_spacing---space-tool-gap: 8px;
+      --_spacing---space-link: 14px;
+      --_spacing---space-actions-pad: 5px;
+      --_spacing---space-pill-gap: 6px;
+      --_spacing---space-nav-top: 24px;
+      --_spacing---space-menu-start: 14px;
+      --_spacing---space-menu-end: 14px;
+      --_spacing---space-outro-bottom: 64px;
+      --_spacing---space-note-top: calc(var(--_spacing---space-gutter) * 1.35);
+      --_spacing---space-gutter-half-space-gutter-third-calc: calc(var(--_spacing---space-gutter-third) + var(--_spacing---space-gutter-half));
+      --_spacing---space-plan-rows: calc(var(--_spacing---space-gutter));
+      --_spacing---space-list: 14px;
+      --_spacing---space-gutter-pct-150: calc(var(--_spacing---space-gutter) * 1.5);
+      --_spacing---space-journal-top-space-section-calc: calc(var(--_spacing---space-journal-top) - var(--_spacing---space-section));
+      --_spacing---space-article-head: var(--_spacing---space-m);
+      --_spacing---space-process-art-edge: 5.5vw;
+      --_spacing---space-process-step: 16px;
+      --_spacing---space-road-head: calc(var(--_spacing---space-gutter) * 1.6);
+      --_spacing---space-road: 20px;
+      --_spacing---space-hero-gap: 32px;
+      --_spacing---space-more-pad: calc(var(--_spacing---space-gutter) * .8);
+      --_spacing---space-more-head: calc(var(--_spacing---space-gutter) * 1.4);
+      --_spacing---space-step-side: min(var(--_spacing---space-gutter), 2.99vw);
+      --_spacing---space-steps-head: calc(var(--_spacing---space-gutter) * 1.4);
+      --_spacing---space-switch-card: var(--_spacing---space-gutter);
+      --_spacing---space-switch-pad: calc(var(--_spacing---space-gutter) * 1.25);
+      --_spacing---space-switch-gap: clamp(20px, 4vw, 56px);
+      --_spacing---space-tool-pad: 14px;
+      --_spacing---space-page-top-neg: calc(var(--_spacing---space-page-top) * -1);
+      --_spacing---space-work-grid: 40px;
+      --_spacing---space-polaroid-end: clamp(32px, 7vw, 144px);
+      --_spacing---space-work-drop: calc(var(--_sizes---size-work-unit) * 1.1952);
+      --_spacing---space-work-bottom: 24px;
+      --_spacing---space-journal-bottom: calc(var(--_spacing---space-gutter) * 1.7);
+      --_spacing---space-process-dots: 56px;
+      --_sizes---size-disc-s: 20px;
+      --_sizes---radius-round: 50%;
+      --_sizes---size-disc-l: 56px;
+      --_sizes---size-disc-m: 36px;
+      --_sizes---size-jobs-hero: 78svh;
+      --_sizes---size-runway: 260svh;
+      --_sizes---size-process-runway: 440vh;
+      --_sizes---size-page-hero: min(100svh, 960px);
+      --_sizes---size-util-sample: 140px;
+      --_sizes---radius-well: calc(var(--_spacing---space-gutter) - var(--_spacing---space-gutter-third));
+      --_sizes---size-util-form: 560px;
+      --_sizes---size-lead-min: 22rem;
+      --_sizes---size-button: 52px;
+      --_sizes---size-border: 2px;
+      --_sizes---radius-pill: 999px;
+      --_sizes---size-hair: 1px;
+      --_sizes---size-button-compact: 44px;
+      --_sizes---size-disc: 44px;
+      --_sizes---size-disc-compact: 36px;
+      --_sizes---size-fill: 640px;
+      --_sizes---size-eyebrow-dot: 6px;
+      --_sizes---size-chip-h: 36px;
+      --_sizes---size-field: 52px;
+      --_sizes---size-area: 128px;
+      --_sizes---size-radio: 18px;
+      --_sizes---size-counter: 12px;
+      --_sizes---size-util-tap: 40px;
+      --_sizes---size-plus: 12px;
+      --_sizes---size-plus-line: 1.5px;
+      --_sizes---size-plus-line-neg-half: calc(var(--_sizes---size-plus-line) / -2);
+      --_sizes---size-plus-neg-half: calc(var(--_sizes---size-plus) / -2);
+      --_sizes---opacity-grain: 9%;
+      --_sizes---opacity-grain-heavy: 22%;
+      --_sizes---size-dot-mark: 9px;
+      --_sizes---size-container: 1720px;
+      --_sizes---size-loupe-folded: min(40vw, 290px);
+      --_sizes---size-loupe-front: min(43vw, 310px, calc(80svh * .576));
+      --_sizes---size-loupe-standing: min(50vw, 360px);
+      --_sizes---radius-tile: 8px;
+      --_sizes---size-pill-text: 13px;
+      --_sizes---size-tick: 20px;
+      --_sizes---size-tile-min: 283px;
+      --_sizes---size-bar-gap: calc(100lvh - 100svh);
+      --_sizes---size-prose: 672px;
+      --_sizes---size-sticky: calc(var(--_spacing---space-page-top) + var(--_spacing---space-gutter-half));
+      --_sizes---size-seam: 80px;
+      --_sizes---size-util-chip: 96px;
+      --_sizes---size-lead-text: 34rem;
+      --_sizes---size-card-text: 28ch;
+      --_sizes---size-lead-w: 420px;
+      --_sizes---size-faq-note: 36ch;
+      --_sizes---size-faq-answer: 40rem;
+      --_sizes---size-footer-blurb: 305px;
+      --_sizes---size-journal-note: 40ch;
+      --_sizes---size-lost-text: 360px;
+      --_sizes---size-aside: 400px;
+      --_sizes---size-util-measure: 62ch;
+      --_sizes---size-footer-title: 16ch;
+      --_sizes---size-jobs-card-title-max: 8em;
+      --_sizes---size-article-title: 18ch;
+      --_sizes---size-cta-title: 15ch;
+      --_sizes---size-case-intro: 40ch;
+      --_sizes---size-road-intro: 34ch;
+      --_sizes---size-switch-text: 38rem;
+      --_sizes---size-mega-times-ratio-about-sub: calc(var(--_typography---size-mega) * var(--_sizes---ratio-about-sub));
+      --_sizes---size-jobs-title-max: 6.4em;
+      --_sizes---size-service-title: 6em;
+      --_sizes---size-util-title-max: 9em;
+      --_sizes---size-tap: 40px;
+      --_sizes---size-bar: 2px;
+      --_sizes---size-statement: 18ch;
+      --_sizes---size-about-lead: 30ch;
+      --_sizes---size-service-sub: 26ch;
+      --_sizes---size-outro-line: 34ch;
+      --_sizes---size-util-bar: 14px;
+      --_sizes---size-util-dots: 140px;
+      --_sizes---size-about-copy: 576px;
+      --_sizes---size-about-hint: 4rem;
+      --_sizes---size-card-art: 48px;
+      --_sizes---opacity-caption: 80%;
+      --_sizes---size-quote-bar: 24px;
+      --_sizes---size-quote-line: 2px;
+      --_sizes---size-case-frame-w: 84%;
+      --_sizes---size-case-frame-radius: var(--_spacing---radius-panel);
+      --_sizes---size-case-glow: 120svh;
+      --_sizes---size-card-min: 140px;
+      --_sizes---radius-chip: calc(var(--_sizes---radius-well) - var(--_sizes---size-swatch-pad));
+      --_sizes---size-swatch-pad: 14px;
+      --_sizes---size-case-phone: 26vw;
+      --_sizes---size-case-bezel: 6px;
+      --_sizes---radius-case-phone: 24px;
+      --_sizes---size-case-phone-flow: 62vw;
+      --_sizes---radius-case-phone-size-case-bezel-calc: calc(var(--_sizes---radius-case-phone) - var(--_sizes---size-case-bezel));
+      --_sizes---size-case-frame-size-case-hold-calc: calc(var(--_sizes---size-case-frame) + var(--_sizes---size-case-hold));
+      --_sizes---size-case-frame-max: max(0px, calc((100svh - var(--_sizes---size-case-frame)) / 2));
+      --_sizes---size-avatar: 58px;
+      --_sizes---size-chevron: 16px;
+      --_sizes---size-chevron-neg-half: calc(var(--_sizes---size-chevron) / -2);
+      --_sizes---size-util-num-space-s-calc: calc(var(--_sizes---size-util-num) + var(--_spacing---space-s));
+      --_sizes---size-util-num: 28px;
+      --_sizes---size-chip-faq: 32px;
+      --_sizes---size-pill: 48px;
+      --_sizes---size-mark: 18px;
+      --_sizes---size-tile: 28px;
+      --_sizes---size-seam-calc: calc(100svh + var(--_sizes---size-seam));
+      --_sizes---size-copy: 100%;
+      --_sizes---size-art-wide-bleed: min(0px, calc((var(--_sizes---size-container) - 100vw) / 2));
+      --_sizes---size-art: calc(92% + var(--_spacing---space-gutter));
+      --_sizes---size-hobby-min: 459px;
+      --_sizes---size-hobby-lead-min: 640px;
+      --_sizes---size-hobby-art: 140px;
+      --_sizes---size-hobby-art-lead: 140px;
+      --_sizes---size-hobby-text: 32ch;
+      --_sizes---size-jobs-icon: 58px;
+      --_sizes---size-jobs-glyph: 24px;
+      --_sizes---size-empty: 480px;
+      --_sizes---size-arrow: 16px;
+      --_sizes---size-menu-close: 40px;
+      --_sizes---size-menu-dot: 8px;
+      --_sizes---size-menu-x: 16px;
+      --_sizes---size-bars: 18px;
+      --_sizes---size-contact-h: 38px;
+      --_sizes---size-contact-icon: 18px;
+      --_sizes---size-menu: min(480px, calc(100vw - 2 * var(--_spacing---space-gutter)));
+      --_sizes---size-reveal: 96px;
+      --_sizes---size-odo: 1.2em;
+      --_sizes---size-loupe: min(56vw, 360px);
+      --_sizes---size-loupe-h: 40svh;
+      --_sizes---size-util-pass: 480px;
+      --_sizes---size-util-pass-glyph: 28px;
+      --_sizes---size-util-pass-mark: 56px;
+      --_sizes---size-polaroid: clamp(272px, min(32vw, 55svh), 480px);
+      --_sizes---size-polaroid-times-ratio-polaroid-side: calc(var(--_sizes---size-polaroid) * var(--_sizes---ratio-polaroid-side));
+      --_sizes---size-polaroid-times-ratio-polaroid-foot: calc(var(--_sizes---size-polaroid) * var(--_sizes---ratio-polaroid-foot));
+      --_sizes---size-polaroid-times-ratio-polaroid-caption: calc(var(--_sizes---size-polaroid) * var(--_sizes---ratio-polaroid-caption));
+      --_sizes---size-meta-dot: 4px;
+      --_sizes---size-process-art: min(78vw, 38svh);
+      --_sizes---position-process-art-top: calc(var(--_sizes---position-process-arc) + var(--_spacing---space-process-dots));
+      --_sizes---size-process-dot: 10px;
+      --_sizes---pos-process-cx-size-process-ring-calc: calc(var(--_sizes---position-process-cx) - var(--_sizes---size-process-ring));
+      --_sizes---size-process-ring-double: calc(var(--_sizes---size-process-ring) * 2);
+      --_sizes---size-process-ring-neg: calc(var(--_sizes---size-process-ring) * -1);
+      --_sizes---size-process-bar: 1px;
+      --_sizes---position-process-ring-left: calc(50% - var(--_sizes---size-process-ring));
+      --_sizes---position-process-ring-top: calc(var(--_sizes---position-process-arc) - var(--_sizes---size-process-ring-double));
+      --_sizes---position-process-copy: var(--_spacing---space-gutter);
+      --_sizes---size-process-copy: calc(100% - 2 * var(--_spacing---space-gutter));
+      --_sizes---size-process-pill-gap: 8px;
+      --_sizes---position-process-cx: calc(var(--_sizes---size-process-ring) * -.42);
+      --_sizes---position-process-wheel-top: calc(var(--_sizes---position-process-arc) - var(--_sizes---size-process-ring));
+      --_sizes---size-service-bar: 64px;
+      --_sizes---size-feature-min: 0px;
+      --_sizes---size-feature-icon: 52px;
+      --_sizes---size-feature-glyph: 24px;
+      --_sizes---size-service-glyph: 42%;
+      --_sizes---size-more-arrow: 56px;
+      --_sizes---size-more-glyph: 56px;
+      --_sizes---size-step-min: 0px;
+      --_sizes---size-step-dot: 10px;
+      --_sizes---size-step-rail: 1px;
+      --_sizes---z-skip: 30;
+      --_sizes---size-switch-times-ratio-switch-knob: calc(var(--_sizes---size-switch) * var(--_sizes---ratio-switch-knob));
+      --_sizes---opacity-side-off: 12%;
+      --_sizes---size-switch: clamp(120px, calc(80px + 6vw), 176px);
+      --_sizes---size-switch-times-ratio-switch-pad: calc(var(--_sizes---size-switch) * var(--_sizes---ratio-switch-pad));
+      --_sizes---size-tool-h: 36px;
+      --_sizes---size-work-runway: 600svh;
+      --_sizes---size-work-cell: 4px;
+      --_sizes---size-work-corner: calc(var(--_sizes---size-work-card-h) * .045);
+      --_sizes---size-work-card-h: calc(var(--_sizes---size-work-unit) * 3.5);
+      --_sizes---size-work-gap-frame: 2.5%;
+      --_sizes---size-work-gap-dash: 2px;
+      --_sizes---size-work-corner-pct-60: calc(var(--_sizes---size-work-corner) * .6);
+      --_sizes---size-work-gap-plus: calc(var(--_sizes---size-work-card-h) * .14);
+      --_sizes---size-work-unit: calc(var(--_sizes---size-work-focal) / 19);
+      --_sizes---size-polaroid-persp: 700px;
+      --_sizes---size-service-tile: min(100%, 480px, 52svh);
+      --_sizes---size-perspective: 1100px;
+      --_sizes---size-service-tile-small: 148px;
+      --_sizes---size-stats-label: 36ch;
+      --_sizes---size-structure-art: 72vw;
+      --_sizes---size-about-map: 66%;
+      --_sizes---opacity-map: 90%;
+      --_sizes---position-pin-left: 47.5%;
+      --_sizes---position-pin-top: 29.5%;
+      --_sizes---size-pin: 10px;
+      --_sizes---size-pin-neg-half: calc(var(--_sizes---size-pin) / -2);
+      --_sizes---size-work-focal: calc(100svh * .902);
+      --_sizes---size-work-card-w: calc(var(--_sizes---size-work-unit) * 5.6);
+      --_sizes---position-process-arc: calc(var(--_spacing---space-nav-clear) + 48px);
+      --_sizes---size-process-ring: 120vw;
+      --_sizes---position-process-top: 79%;
+      --_sizes---ratio-about-sub: .55;
+      --_sizes---ratio-polaroid-caption: .045;
+      --_sizes---ratio-polaroid-foot: .137;
+      --_sizes---ratio-polaroid-side: .034;
+      --_sizes---ratio-switch-knob: .36;
+      --_sizes---ratio-switch-pad: .05;
+      --_sizes---size-case-frame: min(62.5vw, 92svh);
+      --_sizes---size-case-hold: 70svh;
+      --_sizes---size-case-icon: 14px;
+      --_sizes---size-case-toggle: 40px;
+      --_sizes---size-loupe-stack: calc(var(--_typography---size-outro-word) * 1.4);
+      --_sizes---size-spin: 20px;
+      --_sizes---size-work-arrow: 44px;
+      --_sizes---size-work-pill: 4.5rem;
+      --_sizes---size-work-pill-neg-half: calc(var(--_sizes---size-work-pill) / -2);
+      --_sizes---lh-copy-size-case-toggle-calc: calc(var(--_spacing---space-m) + (var(--_sizes---size-case-toggle) - var(--_sizes---size-counter) * var(--_typography---line-height-copy)) / 2 - var(--_spacing---space-2xs));
+      --_sizes---size-case-toggle-space-m-calc: calc(var(--_spacing---space-m) * 2 + var(--_sizes---size-case-toggle));
+      --_sizes---size-process-blur: 0px;
+      --_sizes---size-process-row: calc(var(--_sizes---position-process-top) * 2);
+  }
+}
+
+/* ---- site-local helpers ---- */
+html { scroll-padding-top: 0; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---- interactions that Webflow IX drove in the reference (re-implemented in CSS) ---- */
+.btn_fill { transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
+.btn:hover .btn_fill { transform: translateX(0); }
+.btn { transition: color .3s cubic-bezier(.22, 1, .36, 1), scale .14s cubic-bezier(.22, 1, .36, 1); }
+.btn_icon { transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+.btn:hover .btn_icon { transform: translateX(-2px); }
+.btn:hover .btn_disc { color: var(--accent); }
+.btn:hover .btn_disc:where(.w-variant-b1581481-3bbd-9fc9-a237-00391584c959) { color: var(--panel); }
+.btn:hover .btn_disc:where(.w-variant-4ad1b3f9-9039-d502-f429-8db5e605ee6f) { color: var(--graphite); }
+.btn:hover .btn_disc:where(.w-variant-0627701a-3d8c-7ab1-6f72-3084baa796e0) { color: var(--ink); }
+
+.status_ring { animation: status-ring 2.4s cubic-bezier(.22, 1, .36, 1) infinite; }
+@keyframes status-ring {
+  0% { transform: scale(1); opacity: .55; }
+  80%, 100% { transform: scale(2.8); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .status_ring { animation: none; } }
+
+/* reveal start states are set by js/main.js (only when GSAP is available) */

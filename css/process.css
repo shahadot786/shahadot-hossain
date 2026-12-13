@@ -1,0 +1,249 @@
+/* ==========================================================================
+   #process — five steps on a pinned stage (owner: agent "complex")
+   Ported from the Halftone reference. js/work.js adds the is-process-* classes on load
+   (reference "Process Setup") and scrubs the steps / numbers / dial; js/dots.js turns
+   .process_art (data-dots="scroll") into dot pictures that reform per step.
+   ========================================================================== */
+
+.band.process { padding-top: 0; padding-bottom: 0; }
+.band.process.is-void {
+  --_theme---text: var(--on-accent);
+  --_theme---soft: var(--on-dark-soft);
+  --_theme---accent: var(--accent);
+  --_theme---background: var(--dark);
+  --_theme---panel: var(--void-panel);
+  --_theme---chip: var(--chip-dark);
+  --_theme---line: var(--line-dark);
+  --_theme---soft-display: var(--on-dark-soft);
+  --_theme---dot: var(--dot-dark);
+}
+.band.process.is-process-run { height: var(--_sizes---size-process-runway); }
+
+/* pills (scoped: not defined globally yet) */
+.process .pill {
+  padding: var(--_spacing---space-2xs) var(--_spacing---space-pill-pad);
+  border: var(--_sizes---size-hair) solid var(--_theme---line);
+  border-radius: var(--_sizes---radius-pill);
+  color: var(--_theme---text);
+  font-size: var(--_sizes---size-pill-text);
+  line-height: var(--_typography---line-height-copy);
+  letter-spacing: var(--_typography---tracking-body);
+  white-space: nowrap;
+  align-items: center;
+  display: inline-flex;
+}
+
+/* ---- stage ---- */
+.process_stage {
+  padding-top: var(--_spacing---space-section);
+  padding-bottom: var(--_spacing---space-section);
+  position: relative;
+}
+.process_stage.is-process-pin {
+  background-image: radial-gradient(circle at center, color-mix(in srgb, currentColor 14%, transparent) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  height: 100lvh;
+  padding-top: 0;
+  padding-bottom: 0;
+  position: sticky;
+  top: 0;
+  overflow: clip;
+}
+
+/* ---- head ---- */
+.process_top {
+  margin-bottom: var(--_spacing---space-process-list);
+  grid-column-gap: var(--_spacing---space-l);
+  grid-row-gap: var(--_spacing---space-xs);
+  flex-wrap: wrap;
+  align-items: baseline;
+  display: flex;
+}
+.process_top.shell.is-process-head {
+  left: 0;
+  right: 0;
+  top: var(--_spacing---space-process-head);
+  z-index: 3;
+  margin: 0 auto;
+  position: absolute;
+}
+.t_heading.is-soft.process_heading { margin: 0; }
+
+/* ---- steps ---- */
+.process_steps {
+  grid-row-gap: var(--_spacing---space-process-list);
+  grid-template-rows: auto;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+}
+.process_steps.shell.is-process-steps {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: var(--_sizes---size-bar-gap);
+  z-index: 2;
+  grid-row-gap: 0px;
+  pointer-events: none;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--_sizes---size-process-row, 100%);
+  padding: 0;
+  position: absolute;
+}
+.process_step {
+  max-width: var(--_sizes---size-copy);
+  grid-row-gap: var(--_spacing---space-process-step);
+  grid-template-rows: auto;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  display: grid;
+}
+.process_step.is-process-step {
+  width: var(--_sizes---size-process-copy);
+  margin-left: var(--_sizes---position-process-copy);
+  filter: blur(var(--_sizes---size-process-blur, 0px));
+  pointer-events: auto;
+  will-change: transform, filter, opacity;
+  grid-area: 1 / 1 / 2 / 2;
+  place-self: center start;
+}
+.process_label {
+  color: var(--process-bright);
+  font-size: var(--_typography---size-eyebrow);
+  line-height: var(--_typography---line-height-copy);
+  letter-spacing: var(--_typography---tracking-none);
+  text-transform: uppercase;
+  margin: 0;
+}
+.t_display.process_title { margin: 0; }
+.t_body.is-soft.process_text { text-wrap: pretty; max-width: 36ch; }
+.process_tags {
+  gap: var(--_sizes---size-process-pill-gap);
+  flex-wrap: wrap;
+  display: flex;
+}
+
+/* ---- dial (ring + numbers) ---- */
+.process_dial { display: none; }
+.process_dial.is-process-dial {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: var(--_sizes---size-bar-gap);
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+  position: absolute;
+}
+.process_ring {
+  left: var(--_sizes---pos-process-cx-size-process-ring-calc);
+  top: 50%;
+  width: var(--_sizes---size-process-ring-double);
+  height: var(--_sizes---size-process-ring-double);
+  margin-top: var(--_sizes---size-process-ring-neg);
+  border: var(--_sizes---size-process-bar) solid var(--_theme---line);
+  border-radius: var(--_sizes---radius-round);
+  position: absolute;
+}
+.process_wheel {
+  left: var(--_sizes---position-process-cx);
+  top: 50%;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+.process_num {
+  transform-origin: 0 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(0) translateX(clamp(240px, 26vw, 432px));
+}
+.process_num.is-process-n2 { transform: rotate(28deg) translateX(clamp(240px, 26vw, 432px)); }
+.process_num.is-process-n3 { transform: rotate(56deg) translateX(clamp(240px, 26vw, 432px)); }
+.process_num.is-process-n4 { transform: rotate(84deg) translateX(clamp(240px, 26vw, 432px)); }
+.process_num.is-process-n5 { transform: rotate(112deg) translateX(clamp(240px, 26vw, 432px)); }
+.process_num_label {
+  column-gap: var(--_spacing---space-m);
+  font-family: var(--_typography---font-mono);
+  color: var(--_theme---text);
+  font-size: var(--_typography---size-title);
+  line-height: var(--_typography---line-height-one);
+  letter-spacing: var(--_typography---tracking-heading);
+  white-space: nowrap;
+  align-items: center;
+  display: flex;
+  transform: translate(-5px, -50%);
+}
+.process_num_dot {
+  width: var(--_sizes---size-process-dot);
+  height: var(--_sizes---size-process-dot);
+  border-radius: var(--_sizes---radius-round);
+  background-color: var(--_theme---background);
+  flex: none;
+  position: relative;
+  box-shadow: inset 0 0 0 1px #ffffff2e;
+}
+.process_num_on {
+  border-radius: var(--_sizes---radius-round);
+  background-color: var(--_theme---accent);
+  opacity: 0;
+  outline: 4px solid var(--process-glow);
+  outline-offset: 0px;
+  position: absolute;
+  inset: 0;
+}
+.process_num_text { opacity: .3; display: block; }
+
+/* ---- dot pictures ---- */
+.process_art { color: var(--process-bright); display: none; }
+.process_art.is-process-art {
+  top: 0;
+  right: var(--_spacing---space-process-art-edge);
+  bottom: var(--_sizes---size-bar-gap);
+  z-index: 1;
+  width: var(--_sizes---size-process-art);
+  height: var(--_sizes---size-process-art);
+  margin-top: auto;
+  margin-bottom: auto;
+  display: block;
+  position: absolute;
+}
+.process_icon {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.dots_sheet { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+
+@media screen and (max-width: 991px) {
+  .process_top.shell.is-process-head { pointer-events: none; clip-path: inset(50%); }
+  .process_art.is-process-art {
+    left: 0;
+    right: 0;
+    top: var(--_sizes---position-process-art-top);
+    bottom: auto;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .process_num { transform: rotate(90deg) translateX(120vw); }
+  .process_num.is-process-n2 { transform: rotate(73deg) translateX(120vw); }
+  .process_num.is-process-n3 { transform: rotate(56deg) translateX(120vw); }
+  .process_num.is-process-n4 { transform: rotate(39deg) translateX(120vw); }
+  .process_num.is-process-n5 { transform: rotate(22deg) translateX(120vw); }
+  .process_num_label {
+    row-gap: var(--_spacing---space-xs);
+    font-size: var(--_typography---size-heading);
+    transform-origin: 0 0;
+    flex-direction: column;
+    transform: rotate(-90deg) translate(-50%, -5px);
+  }
+  .process_ring {
+    left: var(--_sizes---position-process-ring-left);
+    top: var(--_sizes---position-process-ring-top);
+    margin-top: 0;
+  }
+  .process_wheel { left: 50%; top: var(--_sizes---position-process-wheel-top); }
+}
